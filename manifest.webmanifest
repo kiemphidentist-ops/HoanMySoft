@@ -1,0 +1,14 @@
+{
+  "name": "Hoàn Mỹ CRM",
+  "short_name": "HoanMySoft",
+  "description": "Quản lý phòng khám nha khoa trên điện thoại và máy tính",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
