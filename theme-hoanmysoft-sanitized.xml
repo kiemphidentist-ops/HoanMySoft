@@ -16,7 +16,7 @@
     <meta content='no-cache' http-equiv='Pragma'/>
     <meta content='0' http-equiv='Expires'/>
     <meta charset='UTF-8'/>
-    <meta content='20261230v16' name='hm-version'/>
+    <meta content='20261230v17' name='hm-version'/>
     <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
     <b:if cond='data:view.isHomepage'><title>Hoàn Mỹ CRM &#8211; Phần mềm quản lý phòng khám nha khoa | HoanMySoft</title><b:else/><title><data:blog.pageTitle/></title></b:if>
     <meta content='Phần mềm quản lý phòng khám nha khoa Hoàn Mỹ CRM: hồ sơ bệnh án, lịch hẹn tái khám, doanh thu – công nợ, sổ quỹ, kho vật tư, labo, chấm công. Chạy trên điện thoại và máy tính, nhiều chi nhánh. Dùng thử miễn phí 7 ngày.' name='description'/>
@@ -99,7 +99,7 @@
 
     <script>
         //<![CDATA[
-        window.HM_VERSION = '20261230v16';
+        window.HM_VERSION = '20261230v17';
         //]]>
     </script>
     <style>
@@ -3092,31 +3092,56 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 /* [HM-88] Bộ chọn dịch vụ theo nhóm — lưới nút, tìm nhanh, bảng con */
 .hm-svc-picker{display:flex;flex-direction:column;gap:10px;width:100%}
 .hm-svc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hm-svc-toolbar h3{margin:0;font-size:16.5px;font-weight:700;color:#0f1b33}
-.hm-svc-search{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #d5deee;border-radius:999px;background:#fff;color:#5b6780}
-.hm-svc-search input{width:118px;border:0;outline:0;background:transparent;font:600 14px/1.2 'Be Vietnam Pro',sans-serif;color:#0f1b33}
-.hm-svc-search input::placeholder{color:#8b95a8;font-weight:500}
-.hm-svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.hm-svc-group{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;column-gap:8px;row-gap:2px;align-items:center;min-height:76px;padding:10px 10px 10px 12px;border:1px solid #e4eaf4;border-radius:16px;background:#fff;text-align:left;box-shadow:0 1px 0 rgba(15,27,51,.03);cursor:pointer}
+.hm-svc-toolbar h3{margin:0;font-size:17px;font-weight:800;color:#0b1730;white-space:nowrap}
+.hm-svc-search{flex:1 1 140px;min-width:0}
+.hm-svc-search input{width:100%;min-width:0}
+.hm-svc-search{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid #1e3a6e;border-radius:14px;background:#fff;color:#12305f;box-shadow:0 1px 0 rgba(15,32,68,.08)}
+.hm-svc-search span{font-size:16px;font-weight:800;color:#12305f}
+.hm-svc-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:700 14px/1.2 'Be Vietnam Pro',sans-serif;color:#0b1730}
+.hm-svc-search input::placeholder{color:#3d4d6b;font-weight:600}
+.hm-svc-search:focus-within{box-shadow:0 0 0 3px rgba(212,175,55,.45)}
+.hm-svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-svc-group{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;display:grid;grid-template-columns:42px 1fr auto;grid-template-areas:"ico . go" "name name name" "sub sub sub";column-gap:8px;row-gap:2px;align-items:center;min-height:92px;padding:10px 10px 11px;border:1.5px solid var(--line);border-radius:16px;background:var(--tint);text-align:left;box-shadow:0 2px 0 rgba(16,32,64,.08),0 8px 16px rgba(16,32,64,.06);cursor:pointer}
 .hm-svc-group:active{transform:scale(.985)}
-.hm-svc-ico{grid-row:1/span 2;display:flex;align-items:center;justify-content:center;width:28px;height:28px;color:#1d4f9c}
-.hm-svc-ico svg{width:22px;height:22px}
-.hm-svc-group b{grid-column:2;font-size:14.5px;font-weight:700;color:#12203a;line-height:1.25}
-.hm-svc-group small{grid-column:2;font-size:12px;font-weight:500;color:#6b7690}
-.hm-svc-go{grid-column:3;grid-row:1/span 2;color:#9aa6bb;font-size:18px;font-weight:700}
+.hm-svc-group:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+.hm-svc-ico{grid-area:ico;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--tile);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.hm-svc-ico svg{width:26px;height:26px;stroke-width:2.1}
+.hm-svc-group b{grid-area:name;margin-top:4px;font-size:15px;font-weight:800;color:#0b1730;line-height:1.25;letter-spacing:-.01em}
+.hm-svc-group small{grid-area:sub;font-size:12.5px;font-weight:700;color:#243656}
+.hm-svc-go{grid-area:go;justify-self:end;color:#1e3a6e;font-size:20px;font-weight:800;line-height:1}
+.hm-svc-group[data-key="rang tre em"]{--tile:#0f6e6a;--tint:#e7f6f4;--line:#8ec9c4}
+.hm-svc-group[data-key="trong rang su"]{--tile:#1e3a8a;--tint:#eef2ff;--line:#b7c4ee}
+.hm-svc-group[data-key="kham va tu van"]{--tile:#1d4ed8;--tint:#eaf1ff;--line:#b7ccf5}
+.hm-svc-group[data-key="dieu tri tuy"]{--tile:#4338ca;--tint:#f1efff;--line:#c7c2f0}
+.hm-svc-group[data-key="tram rang"]{--tile:#0e7490;--tint:#e7f7fb;--line:#9ad0de}
+.hm-svc-group[data-key="cao voi rang"]{--tile:#1e40af;--tint:#eef3ff;--line:#b7c6ee}
+.hm-svc-group[data-key="nho rang"]{--tile:#9f1239;--tint:#fff1f4;--line:#efb8c6}
+.hm-svc-group[data-key="rang gia thao lap"]{--tile:#6d28d9;--tint:#f6f0ff;--line:#d4c2f3}
+.hm-svc-group[data-key="dinh da len rang"]{--tile:#a16207;--tint:#fff8e8;--line:#e6cf8a}
+.hm-svc-group[data-key="gan rang su"]{--tile:#1e3a6e;--tint:#eef3fb;--line:#b7c6de}
+.hm-svc-group[data-key="chup phim xray"]{--tile:#0f766e;--tint:#e8f7f5;--line:#9ad4ce}
+.hm-svc-group[data-key="ham khung thao lap"]{--tile:#334155;--tint:#f3f5f8;--line:#c5ced8}
+.hm-svc-group[data-key="tay trang rang"]{--tile:#0369a1;--tint:#eaf6fd;--line:#a9d4ee}
+.hm-svc-group[data-key="inlay su"]{--tile:#5b21b6;--tint:#f5f0ff;--line:#d0c0f0}
+.hm-svc-group[data-key="cat chop"]{--tile:#b45309;--tint:#fff6eb;--line:#efd0a4}
+.hm-svc-group[data-key="cuoi ho loi"]{--tile:#9d174d;--tint:#fff1f6;--line:#efbdd0}
+.hm-svc-group[data-key="ghep xuong"]{--tile:#3f6212;--tint:#f3f8ea;--line:#c5d9a4}
+.hm-svc-group[data-key="nang xoang"]{--tile:#0f5f78;--tint:#eaf6f8;--line:#a9d3dc}
+.hm-svc-group[data-key="nieng rang"]{--tile:#1e3a8a;--tint:#eef2ff;--line:#c4b27a}
+.hm-svc-group[data-key="implant"]{--tile:#8a6a12;--tint:#fff8e6;--line:#e0c56a}
 .hm-svc-results{display:flex;flex-direction:column;gap:8px}
 .hm-svc-results[hidden],.hm-svc-grid[hidden]{display:none!important}
-.hm-svc-hit,.hm-svc-child{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 12px;border:1px solid #e4eaf4;border-radius:16px;background:#fff;text-align:left;cursor:pointer}
+.hm-svc-hit,.hm-svc-child{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px;border:1.5px solid #c5d0e4;border-radius:16px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(16,32,64,.06)}
 .hm-svc-hit span,.hm-svc-child span{flex:1;min-width:0}
-.hm-svc-hit b,.hm-svc-child b{display:block;font-size:15px;font-weight:700;color:#12203a}
-.hm-svc-hit small,.hm-svc-child small{display:block;margin-top:2px;font-size:12.5px;color:#6b7690}
-.hm-svc-hit em,.hm-svc-child em{font-style:normal;font-size:15px;font-weight:800;color:#17408f;white-space:nowrap}
-.hm-svc-plus{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#e7eefc;color:#17408f;font-size:22px;font-weight:700;flex:none}
+.hm-svc-hit b,.hm-svc-child b{display:block;font-size:16px;font-weight:800;color:#0b1730}
+.hm-svc-hit small,.hm-svc-child small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
+.hm-svc-hit em,.hm-svc-child em{font-style:normal;font-size:15px;font-weight:800;color:#12305f;white-space:nowrap}
+.hm-svc-plus{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#1e3a6e;color:#fff;font-size:24px;font-weight:800;flex:none}
 .hm-svc-empty{margin:0;padding:12px;border-radius:12px;background:#f4f7fc;color:#5b6780;font-size:13.5px}
 .hm-svc-picked-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
-.hm-svc-picked-h b{font-size:15px;color:#12203a}
-.hm-svc-picked-h span{font-size:12.5px;color:#6b7690}
-.hm-svc-hint{margin:0;padding:10px 12px;border-radius:12px;background:#f4f7fc;color:#4d5a73;font-size:12.5px;line-height:1.45}
+.hm-svc-picked-h b{font-size:15px;font-weight:800;color:#0b1730}
+.hm-svc-picked-h span{font-size:12.5px;font-weight:700;color:#243656}
+.hm-svc-hint{margin:0;padding:10px 12px;border-radius:12px;background:#eef3fb;color:#243656;font-size:13px;font-weight:600;line-height:1.45}
 .hm-svc-hint[hidden],.hm-svc-picked-h[hidden]{display:none!important}
 .hm-svc-picker.has-picks #m_service_items{order:3}
 .hm-svc-picker .hm-svc-toolbar{order:1}
@@ -3126,20 +3151,20 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 .hm-svc-picker:not(.has-picks) #m_service_items{order:6}
 .hm-svc-sheet{position:fixed;inset:0;z-index:105;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,36,.45)}
 .hm-svc-sheet[hidden]{display:none!important}
-.hm-svc-card{width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -12px 40px rgba(7,13,30,.18)}
+.hm-svc-card{width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#f7f9fd;box-shadow:0 -12px 40px rgba(7,13,30,.22)}
 .hm-svc-card header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-bottom:12px}
-.hm-svc-card header button{width:44px;height:44px;border:0;border-radius:50%;background:#eef3fb;color:#17408f;font-size:22px;cursor:pointer}
+.hm-svc-card header button{width:44px;height:44px;border:1.5px solid #c5d0e4;border-radius:14px;background:#fff;color:#12305f;font-size:22px;font-weight:800;cursor:pointer}
 .hm-svc-card header div{text-align:center}
-.hm-svc-card header b{display:block;font-size:18px;color:#12203a}
-.hm-svc-card header small{display:block;margin-top:2px;font-size:12.5px;color:#6b7690}
-.hm-svc-back{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#12284f;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.hm-svc-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6d8;color:#6a5310;font-size:12.5px;line-height:1.4}
+.hm-svc-card header b{display:block;font-size:18px;font-weight:800;color:#0b1730}
+.hm-svc-card header small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
+.hm-svc-back{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#12284f;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.hm-svc-note{margin:10px 0 0;padding:10px 12px;border:1px solid #e0c56a;border-radius:12px;background:#fff6d8;color:#5c4308;font-size:13px;font-weight:700;line-height:1.4}
 .hm-svc-toothbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
 .hm-svc-tooth-src{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;border:0!important;pointer-events:none!important}
-.hm-svc-tooth{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:0;border-radius:10px;background:#fff4cc;color:#7a5b00;font-size:13px;font-weight:700;cursor:pointer}
+.hm-svc-tooth{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid #c9a227;border-radius:12px;background:#f6d56a;color:#3d2c00;font-size:13.5px;font-weight:800;cursor:pointer}
 .hm-svc-tooth[hidden]{display:none!important}
-.hm-svc-tooth.is-empty{background:#fff;border:1px dashed #c5d0e4;color:#17408f}
-.hm-svc-change{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#e7eefc;color:#17408f;font-size:13px;font-weight:700;cursor:pointer}
+.hm-svc-tooth.is-empty{background:#fff;border:1.5px dashed #1e3a6e;color:#12305f}
+.hm-svc-change{min-height:40px;padding:0 12px;border:1.5px solid #1e3a6e;border-radius:12px;background:#e7eefc;color:#12305f;font-size:13.5px;font-weight:800;cursor:pointer}
 .hm-svc-ready #m_service_select,
 html.hm77 #modal-content .hm80-form.hm-svc-ready #m_service_select,
 html.hm77 #modal-content#modal-content .hm80-form .hm-svc-ready #m_service_select{
@@ -3152,10 +3177,15 @@ html.hm77 #modal-content#modal-content .hm80-form .hm-svc-ready #m_service_selec
 #modal-teeth .hm-svc-just em{font-style:normal;color:#17408f}
 @media screen and (min-width:768px){
   .hm-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .hm-svc-search input{width:160px}
+  .hm-svc-search input{width:100%}
   .hm-svc-sheet{align-items:center;padding:24px}
   .hm-svc-card{border-radius:22px;max-height:80vh}
-  .hm-svc-group{min-height:84px}
+  .hm-svc-group{min-height:96px}
+}
+@media screen and (max-width:370px){
+  .hm-svc-group{min-height:96px;padding:9px}
+  .hm-svc-group b{font-size:14px}
+  .hm-svc-search input{width:100%}
 }
 
         /*]]>*/
@@ -21857,27 +21887,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function iconSvg(key) {
+    var tooth = '<path d="M12 3.2c-2.4 0-4.2 1.7-4.5 3.9C6 7.6 4.8 9.2 4.8 11.2c0 2.1 1.1 3.3 1.7 4.5.4.8.6 1.7.6 2.7v.8c0 1.2 1 2.2 2.2 2.2h5.4c1.2 0 2.2-1 2.2-2.2v-.8c0-1 .2-1.9.6-2.7.6-1.2 1.7-2.4 1.7-4.5 0-2-1.2-3.6-2.7-4.1C16.2 4.9 14.4 3.2 12 3.2z"/>';
     var paths = {
-      'rang tre em': '<circle cx="12" cy="8" r="3"/><path d="M6.5 19c.6-3 2.6-4.5 5.5-4.5S16.9 16 17.5 19"/><path d="M8 11.5c-1.6.4-2.7 1.6-3 3.2"/>',
-      'trong rang su': '<path d="M4 10l8-5 8 5-8 5-8-5z"/><path d="M7 12.2V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3.8"/>',
-      'kham va tu van': '<circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/>',
-      'dieu tri tuy': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M12 8v8"/>',
-      'tram rang': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M9.5 11.5h5"/>',
-      'cao voi rang': '<path d="M5 16c2-6 4-9 7-9s5 3 7 9"/><path d="M8 16h8"/><path d="M12 7V4"/>',
-      'nho rang': '<path d="M8 4h8l-1 7H9L8 4z"/><path d="M9 11l-2 9h10l-2-9"/>',
-      'rang gia thao lap': '<path d="M5 14c1.5-5 4-8 7-8s5.5 3 7 8"/><path d="M4 16h16v2H4z"/>',
-      'dinh da len rang': '<path d="M12 3l2.2 4.6L19 9l-3.5 3.2.9 4.8L12 14.8 7.6 17l.9-4.8L5 9l4.8-1.4L12 3z"/>',
-      'gan rang su': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M8 20h8"/>',
-      'chup phim xray': '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 5V3h8v2"/>',
-      'ham khung thao lap': '<path d="M6 8c0 6 2.5 10 6 10s6-4 6-10"/><path d="M6 8h12"/><path d="M9 8v3M15 8v3"/>',
-      'tay trang rang': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M16 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/>',
-      'inlay su': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 12h6M12 9v6"/>',
-      'cat chop': '<circle cx="7" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><path d="M9 8.5L19 18M9 15.5L19 6"/>',
-      'cuoi ho loi': '<circle cx="12" cy="12" r="8"/><path d="M8 14c1.2 1.6 2.6 2.4 4 2.4S14.8 15.6 16 14"/><path d="M9 10h.01M15 10h.01"/>',
-      'ghep xuong': '<path d="M14 4l6 6-8 8-6-6 8-8z"/><path d="M8 14l2 2"/>',
-      'nang xoang': '<path d="M4 16c3-1 5-4 8-4s5 3 8 4"/><path d="M12 12V6"/><path d="M9 8l3-3 3 3"/>',
-      'nieng rang': '<path d="M4 12h16"/><path d="M7 9v6M12 9v6M17 9v6"/>',
-      implant: '<path d="M12 3v4"/><path d="M9 7h6l-1 4h-4L9 7z"/><path d="M10 11h4v8l-2 2-2-2v-8z"/>'
+      'rang tre em': tooth + '<circle cx="17.5" cy="6.2" r="2.2"/><path d="M15.2 10.2c1.6.2 2.8 1.2 3.3 2.6"/>',
+      'trong rang su': '<path d="M3.5 10.5L12 5l8.5 5.5L12 16 3.5 10.5z"/><path d="M7.2 12.6V16c0 1.6 2.1 2.8 4.8 2.8s4.8-1.2 4.8-2.8v-3.4"/>',
+      'kham va tu van': '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M19.5 19.5l-4-4"/><path d="M8.2 10.5h4.6M10.5 8.2v4.6"/>',
+      'dieu tri tuy': tooth + '<path d="M12 8.2v7.2"/><path d="M10.2 10.2h3.6"/>',
+      'tram rang': tooth + '<circle cx="12" cy="11.2" r="1.7" fill="currentColor" stroke="none"/>',
+      'cao voi rang': '<path d="M8 20V11.5c0-1.4 1.1-2.5 2.5-2.5h3c1.4 0 2.5 1.1 2.5 2.5V20"/><path d="M8 14h8"/><path d="M9.2 6.2v3.2M12 5.4v4M14.8 6.2v3.2"/>',
+      'nho rang': '<path d="M8.2 4.2h7.6l-1 6.2H9.2L8.2 4.2z"/><path d="M9.4 10.4L7.6 20h8.8l-1.8-9.6"/><path d="M10.2 14.2h3.6"/>',
+      'rang gia thao lap': '<path d="M4.5 15.5c1.2-5.2 4-8.2 7.5-8.2s6.3 3 7.5 8.2"/><path d="M4 16.5h16v2.2H4z"/><path d="M8 12.2v2.2M12 11.4v3M16 12.2v2.2"/>',
+      'dinh da len rang': '<path d="M12 3.5l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 14.4 7.8 16.5l.8-4.7L5.2 8.5l4.7-.7L12 3.5z"/>',
+      'gan rang su': tooth + '<path d="M7.5 19.2h9"/><path d="M8.2 8.8h7.6"/>',
+      'chup phim xray': '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5V3.5h8V5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8v6.4M8.8 12h6.4"/>',
+      'ham khung thao lap': '<path d="M5 9.5c0 6 3 9.5 7 9.5s7-3.5 7-9.5"/><path d="M5 9.5h14"/><path d="M8.2 9.5v3.2M12 9.5v3.6M15.8 9.5v3.2"/>',
+      'tay trang rang': tooth + '<path d="M17.2 3.8l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z"/>',
+      'inlay su': '<path d="M7 5.5h10v13H7z"/><path d="M7 10.5h10M12 5.5v13"/>',
+      'cat chop': '<circle cx="6.5" cy="6.5" r="2.3"/><circle cx="6.5" cy="17.5" r="2.3"/><path d="M8.6 8.2L19 18.2M8.6 15.8L19 5.8"/>',
+      'cuoi ho loi': '<circle cx="12" cy="12" r="8"/><path d="M8 13.2c1.1 1.8 2.4 2.7 4 2.7s2.9-.9 4-2.7"/><path d="M9 9.6h.01M15 9.6h.01"/><path d="M7.5 16.8c1.4 1 2.9 1.5 4.5 1.5s3.1-.5 4.5-1.5"/>',
+      'ghep xuong': '<path d="M7.2 6.2c-1.5 0-2.6 1.2-2.6 2.6 0 1 .5 1.8 1.3 2.3L9.2 13l-3.3 1.9c-.8.5-1.3 1.3-1.3 2.3 0 1.4 1.1 2.6 2.6 2.6 1.1 0 2-.6 2.4-1.6L12 15.4l2.4 2.8c.4 1 1.3 1.6 2.4 1.6 1.5 0 2.6-1.2 2.6-2.6 0-1-.5-1.8-1.3-2.3L14.8 13l3.3-1.9c.8-.5 1.3-1.3 1.3-2.3 0-1.4-1.1-2.6-2.6-2.6-1.1 0-2 .6-2.4 1.6L12 10.6 9.6 7.8C9.2 6.8 8.3 6.2 7.2 6.2z"/>',
+      'nang xoang': '<path d="M4 17c2.4-1.2 4.2-3.4 8-3.4s5.6 2.2 8 3.4"/><path d="M12 13.2V6.2"/><path d="M8.8 8.6L12 5.4l3.2 3.2"/>',
+      'nieng rang': '<path d="M3.5 12h17"/><rect x="5.2" y="8.2" width="3.2" height="7.6" rx=".6"/><rect x="10.4" y="8.2" width="3.2" height="7.6" rx=".6"/><rect x="15.6" y="8.2" width="3.2" height="7.6" rx=".6"/>',
+      implant: '<path d="M9.2 3.8h5.6v3.2H9.2z"/><path d="M10 7h4l-.6 3.2h-2.8L10 7z"/><path d="M10.2 10.2h3.6v8.2l-1.8 2-1.8-2v-8.2z"/><path d="M10.4 13h3.2M10.4 15.4h3.2"/>'
     };
     var body = paths[key] || '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/>';
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
