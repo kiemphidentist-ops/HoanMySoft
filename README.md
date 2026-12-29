@@ -1,24 +1,30 @@
 # HoanMySoft — bản lưu GitHub đã làm sạch
 
-Bản sao theme Blogger của HoanMySoft (phần mềm quản lý phòng khám nha khoa), đã làm sạch bí mật để lưu trữ mã nguồn an toàn. Chuẩn bị ngày 13/12/2026.
+Bản sao theme Blogger của HoanMySoft (phần mềm quản lý phòng khám nha khoa), đã làm sạch bí mật để lưu trữ mã nguồn an toàn. Cập nhật ngày 29/12/2026 theo theme đang chạy trên https://www.hoanmysoft.com.
 
 ## Nguồn
 
-- File gốc anh Phi gửi 12/12/2026: `pasted-text_0_73rc.txt` (1.498.324 byte, SHA256 `85f09d7ade1e9ab7c8d298c6de000a4da25f23bdb858c6e02d026652a2a50764`).
-- Bản mới nhất dùng để tạo bản sạch: `theme-hoanmysoft-mo-index-bai-viet.xml` (1.498.451 byte, sửa 12/12/2026 16:11 giờ Việt Nam, SHA256 `f4aa75c767eb6c7eb3c9bb75a8f744b57126d72c127f11240882d0e6ac1d2225`). Bản này khác file gốc đúng 4 dòng ở phần head: mở index cho bài viết/trang tĩnh, title theo bài, canonical và og:url theo từng trang. Bản sửa này chưa được áp lên hoanmysoft.com tại thời điểm chuẩn bị.
+- Theme live Blogger phiên bản `20261229v15` lấy từ https://www.hoanmysoft.com ngày 29/12/2026.
+- File gốc (chưa làm sạch): 1.953.251 byte, SHA256 `e3636b5c6083f6182db4c726b0919bc12833da2e1307dce2a4067498d4658a92`.
+- Phiên bản trong theme: meta `hm-version` và `window.HM_VERSION` đều là `20261229v15`.
 
 ## File trong thư mục
 
-- `theme-hoanmysoft-sanitized.xml` — theme đã làm sạch (1.498.435 byte, SHA256 `1bff375ed8b8343ce2a3084b88a90d8747533428625c76fb95128b3d1e4e8b5e`), XML parse được.
+- `theme-hoanmysoft-sanitized.xml` — theme đã làm sạch (1.953.235 byte, SHA256 `22b1819bc3e4092b41d3dc3f0cac727c8e8acecc5fe5b04075ac97ec32cb32d7`), XML parse được.
 - `README.md` — file này.
-- `.gitignore` — chặn commit khóa thật và file nhạy cảm.
 
 ## Đã làm sạch gì
 
-- 1 khóa Firebase Web API key trong `firebaseConfig` (dòng 2446) đã thay bằng `__REPLACE_WITH_SECRET__`.
-- `IMGBB_API_KEY` trong code vốn đã để trống, kèm ghi chú khóa cũ đã lộ cần tạo khóa mới — không có giá trị để làm sạch.
-- Không phát hiện mật khẩu/token/secret gán cứng nào khác có giá trị. Không phát hiện dữ liệu bệnh nhân (tên/số điện thoại bệnh nhân) trong code; 12 số điện thoại dạng di động Việt Nam xuất hiện trong giao diện là số liên hệ hiển thị công khai của phòng khám.
-- Lưu ý: `projectId`, `authDomain`, `storageBucket`, `messagingSenderId`, `appId` của Firebase vẫn còn trong bản sạch vì là định danh cấu hình phía trình duyệt, không phải khóa bí mật. Bảo mật thật nằm ở Firebase Security Rules và phân quyền — cần kiểm toán riêng trước khi bán cho phòng khám ngoài.
+- 1 khóa Firebase Web API key trong `firebaseConfig` đã thay bằng `__REPLACE_WITH_SECRET__`. Đây là khác biệt duy nhất so với file gốc live (file gốc dài hơn 16 byte).
+- `IMGBB_API_KEY` và `SAAS_PAYMENT_TOKEN` trong `window.HM_CONFIG` đang để trống; token/khóa cũ đã được gỡ khỏi mã nguồn.
+- Không phát hiện mật khẩu, token hay secret gán cứng nào khác có giá trị. Không phát hiện dữ liệu bệnh nhân (hồ sơ, tên thật, số điện thoại bệnh nhân) trong code. Các chuỗi như `VD: Nguyễn Văn An` / `0909123456` chỉ là placeholder giao diện. Số `0909664589` là số Zalo/hỗ trợ và tài khoản nhận thanh toán SaaS hiển thị công khai trên website.
+- Lưu ý: `projectId`, `authDomain`, `storageBucket`, `messagingSenderId`, `appId` của Firebase vẫn còn trong bản sạch vì là định danh cấu hình phía trình duyệt, không phải khóa bí mật. URL Google Apps Script thanh toán SaaS cũng còn vì đó là endpoint công khai phía trình duyệt; token xác thực đi kèm đang để trống. Bảo mật thật nằm ở Firebase Security Rules, Cloud Functions và phân quyền.
+
+## Phụ thuộc máy chủ (không có trong repo)
+
+Theme `20261229v15` gọi các Cloud Functions Firebase phía máy chủ mà site live đang dùng, gồm `clinicLogin` và các hàm liên quan (`verifyPin`, `saveClinicSettings`, `adminSaveClinic`, `adminResetPin`, `adminMigratePins`, `createOrder`, `createTrial`). Đăng nhập phòng khám kiểm tra PIN trên máy chủ rồi nhận custom token; trình duyệt không tự xác thực PIN.
+
+Repo này **không** chứa mã Cloud Functions, cấu hình Functions, hay Firestore Security Rules của site live. Khôi phục theme mà thiếu các hàm và rules đó thì đăng nhập, phân quyền và đọc/ghi dữ liệu sẽ không hoạt động như trên hoanmysoft.com.
 
 ## Cảnh báo bắt buộc
 
@@ -28,7 +34,9 @@ Bản sao theme Blogger của HoanMySoft (phần mềm quản lý phòng khám n
 
 ## Cách khôi phục
 
-1. Lấy `theme-hoanmysoft-sanitized.xml`, thay `__REPLACE_WITH_SECRET__` bằng cấu hình Firebase của môi trường đích (lấy từ Firebase Console, không lấy từ bản cũ đã lộ nếu đã xoay khóa).
-2. Sao lưu theme hiện tại trên Blogger trước khi thay.
-3. Dán theme vào Blogger (Chủ đề → Tùy chỉnh → Chỉnh sửa HTML) hoặc khôi phục từ file, rồi kiểm tra trang chủ và một bài viết.
-4. Kiểm tra đăng nhập, bệnh án, lịch hẹn, labo và phân quyền chi nhánh trên dữ liệu thử trước khi dùng thật.
+1. Lấy `theme-hoanmysoft-sanitized.xml`, thay `__REPLACE_WITH_SECRET__` bằng Firebase Web API key của môi trường đích (lấy từ Firebase Console). Không dùng lại khóa cũ nếu đã xoay khóa.
+2. Bảo đảm project Firebase đích đã triển khai các Cloud Functions (`clinicLogin` và các hàm liên quan ở trên) cùng Firestore Security Rules tương ứng với site live. Các thành phần máy chủ này không nằm trong repo.
+3. Sao lưu theme hiện tại trên Blogger trước khi thay.
+4. Dán theme vào Blogger (Chủ đề → Tùy chỉnh → Chỉnh sửa HTML) hoặc khôi phục từ file, rồi kiểm tra trang chủ và một bài viết. Xác nhận meta `hm-version` là `20261229v15`.
+5. Kiểm tra đăng nhập phòng khám (`clinicLogin`), bệnh án, lịch hẹn, labo và phân quyền chi nhánh trên dữ liệu thử trước khi dùng thật.
+6. Nếu cần tải ảnh hoặc thanh toán SaaS tự động, cấu hình `IMGBB_API_KEY` / `SAAS_PAYMENT_TOKEN` ở phía máy chủ hoặc secret store; không ghi khóa thật vào theme.
