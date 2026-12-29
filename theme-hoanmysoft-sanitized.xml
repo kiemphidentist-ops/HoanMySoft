@@ -3117,6 +3117,13 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 .hm-svc-picked-h b{font-size:15px;color:#12203a}
 .hm-svc-picked-h span{font-size:12.5px;color:#6b7690}
 .hm-svc-hint{margin:0;padding:10px 12px;border-radius:12px;background:#f4f7fc;color:#4d5a73;font-size:12.5px;line-height:1.45}
+.hm-svc-hint[hidden],.hm-svc-picked-h[hidden]{display:none!important}
+.hm-svc-picker.has-picks #m_service_items{order:3}
+.hm-svc-picker .hm-svc-toolbar{order:1}
+.hm-svc-picker .hm-svc-picked-h{order:2}
+.hm-svc-picker .hm-svc-grid,.hm-svc-picker .hm-svc-results{order:4}
+.hm-svc-picker .hm-svc-hint{order:5}
+.hm-svc-picker:not(.has-picks) #m_service_items{order:6}
 .hm-svc-sheet{position:fixed;inset:0;z-index:105;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,36,.45)}
 .hm-svc-sheet[hidden]{display:none!important}
 .hm-svc-card{width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#fff;box-shadow:0 -12px 40px rgba(7,13,30,.18)}
@@ -21635,13 +21642,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (group.key === 'cao voi rang' || group.key === 'cuoi ho loi' || group.key === 'nieng rang') return n + ' cấp độ';
     return n + ' dịch vụ';
   }
+  function capFirst(value) {
+    var text = cleanName(value);
+    if (!text) return '';
+    return text.charAt(0).toLocaleUpperCase('vi') + text.slice(1);
+  }
   function childTitle(group, item) {
+    var base = capFirst(item.name);
     if (group.key === 'nieng rang' && item.level) {
-      var base = cleanName(item.name);
       if (fold(base).indexOf('cap ' + item.level.slice(-1)) >= 0) return base;
       return 'Niềng răng ' + item.level.toLowerCase() + ' · ' + base;
     }
-    return cleanName(item.name);
+    return base;
+  }
+  function groupForService(svc) {
+    var groups = buildGroups();
+    var name = cleanName(svc && svc.name);
+    var price = Number(svc && svc.unitPrice) || 0;
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].items.length; j++) {
+        var item = groups[i].items[j];
+        if (cleanName(item.name) === name && Number(item.price) === price) return { group: groups[i], item: item };
+      }
+    }
+    for (var a = 0; a < groups.length; a++) {
+      for (var b = 0; b < groups[a].items.length; b++) {
+        if (cleanName(groups[a].items[b].name) === name) return { group: groups[a], item: groups[a].items[b] };
+      }
+    }
+    return null;
+  }
+  function displayServiceLabel(svc) {
+    var shown = capFirst(svc && svc.name);
+    var found = groupForService(svc);
+    if (!found) return shown;
+    var groupLabel = found.group.label;
+    if (found.group.key === 'nieng rang' && found.item.level && fold(shown).indexOf('nieng rang') < 0) {
+      groupLabel = 'Niềng răng ' + found.item.level.toLowerCase();
+    }
+    if (fold(shown).indexOf(fold(groupLabel)) >= 0 || fold(shown).indexOf(fold(found.group.label)) >= 0) return shown;
+    return groupLabel + ' · ' + shown;
   }
 
   function sourceGroups() {
@@ -21752,9 +21792,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (title && title.parentElement) title.insertAdjacentElement('afterend', just);
     }
     if (just) {
-      just.innerHTML = '<small>Dịch vụ vừa chọn</small><b><span>' + esc(added.name) + '</span><em>' + esc(money(added.unitPrice)) + '</em></b>';
+      just.innerHTML = '<small>Dịch vụ vừa chọn</small><b><span>' + esc(displayServiceLabel(added)) + '</span><em>' + esc(money(added.unitPrice)) + '</em></b>';
     }
     window.openTeethSelector(added.id, added.tooth || '');
+    resetTeethScroll();
+  }
+  function resetTeethScroll() {
+    var modal = document.getElementById('modal-teeth');
+    if (!modal) return;
+    modal.scrollTop = 0;
+    var scroller = modal.querySelector('.overflow-y-auto');
+    if (scroller) scroller.scrollTop = 0;
+    var panel = modal.querySelector(':scope > div:last-child');
+    if (panel) panel.scrollTop = 0;
   }
 
   function addService(item) {
@@ -21774,8 +21824,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     openTeethForLast(before);
   }
 
-  function iconSvg() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.2 0-4 1.5-4.4 3.6C6.2 7 5 8.6 5 10.6c0 1.5.7 2.6 1.4 3.6.5.8.8 1.7.8 2.8v1.2c0 1.5 1.2 2.8 2.8 2.8h4c1.6 0 2.8-1.3 2.8-2.8V17c0-1.1.3-2 .8-2.8.7-1 1.4-2.1 1.4-3.6 0-2-1.2-3.6-2.6-4C16 4.5 14.2 3 12 3z"/></svg>';
+  function iconSvg(key) {
+    var paths = {
+      'rang tre em': '<circle cx="12" cy="8" r="3"/><path d="M6.5 19c.6-3 2.6-4.5 5.5-4.5S16.9 16 17.5 19"/><path d="M8 11.5c-1.6.4-2.7 1.6-3 3.2"/>',
+      'trong rang su': '<path d="M4 10l8-5 8 5-8 5-8-5z"/><path d="M7 12.2V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3.8"/>',
+      'kham va tu van': '<circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/>',
+      'dieu tri tuy': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M12 8v8"/>',
+      'tram rang': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M9.5 11.5h5"/>',
+      'cao voi rang': '<path d="M5 16c2-6 4-9 7-9s5 3 7 9"/><path d="M8 16h8"/><path d="M12 7V4"/>',
+      'nho rang': '<path d="M8 4h8l-1 7H9L8 4z"/><path d="M9 11l-2 9h10l-2-9"/>',
+      'rang gia thao lap': '<path d="M5 14c1.5-5 4-8 7-8s5.5 3 7 8"/><path d="M4 16h16v2H4z"/>',
+      'dinh da len rang': '<path d="M12 3l2.2 4.6L19 9l-3.5 3.2.9 4.8L12 14.8 7.6 17l.9-4.8L5 9l4.8-1.4L12 3z"/>',
+      'gan rang su': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M8 20h8"/>',
+      'chup phim xray': '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 5V3h8v2"/>',
+      'ham khung thao lap': '<path d="M6 8c0 6 2.5 10 6 10s6-4 6-10"/><path d="M6 8h12"/><path d="M9 8v3M15 8v3"/>',
+      'tay trang rang': '<path d="M12 3c-2.2 0-4 1.6-4.3 3.7C6.2 7.2 5 8.8 5 10.8c0 2.2 1.2 3.4 1.8 4.6.4.8.6 1.7.6 2.7V19c0 1.1.9 2 2 2h5.2c1.1 0 2-.9 2-2v-.9c0-1 .2-1.9.6-2.7.6-1.2 1.8-2.4 1.8-4.6 0-2-1.2-3.6-2.7-4.1C16 4.6 14.2 3 12 3z"/><path d="M16 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/>',
+      'inlay su': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 12h6M12 9v6"/>',
+      'cat chop': '<circle cx="7" cy="7" r="2.2"/><circle cx="7" cy="17" r="2.2"/><path d="M9 8.5L19 18M9 15.5L19 6"/>',
+      'cuoi ho loi': '<circle cx="12" cy="12" r="8"/><path d="M8 14c1.2 1.6 2.6 2.4 4 2.4S14.8 15.6 16 14"/><path d="M9 10h.01M15 10h.01"/>',
+      'ghep xuong': '<path d="M14 4l6 6-8 8-6-6 8-8z"/><path d="M8 14l2 2"/>',
+      'nang xoang': '<path d="M4 16c3-1 5-4 8-4s5 3 8 4"/><path d="M12 12V6"/><path d="M9 8l3-3 3 3"/>',
+      'nieng rang': '<path d="M4 12h16"/><path d="M7 9v6M12 9v6M17 9v6"/>',
+      implant: '<path d="M12 3v4"/><path d="M9 7h6l-1 4h-4L9 7z"/><path d="M10 11h4v8l-2 2-2-2v-8z"/>'
+    };
+    var body = paths[key] || '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   }
 
   function ensureSheet() {
@@ -21852,13 +21925,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       grid.hidden = true;
       results.hidden = false;
       renderResults(results, groups, query);
+      syncPickerChrome();
       return;
     }
     results.hidden = true;
     grid.hidden = false;
     grid.innerHTML = groups.map(function (g) {
       var plus = g.items.length === 1;
-      return '<button type="button" class="hm-svc-group" data-key="' + esc(g.key) + '"><span class="hm-svc-ico">' + iconSvg() + '</span><b>' + esc(g.label) + '</b><small>' + esc(subtitle(g)) + '</small><span class="hm-svc-go" aria-hidden="true">' + (plus ? '+' : '›') + '</span></button>';
+      return '<button type="button" class="hm-svc-group" data-key="' + esc(g.key) + '"><span class="hm-svc-ico">' + iconSvg(g.key) + '</span><b>' + esc(g.label) + '</b><small>' + esc(subtitle(g)) + '</small><span class="hm-svc-go" aria-hidden="true">' + (plus ? '+' : '›') + '</span></button>';
     }).join('');
     Array.prototype.forEach.call(grid.querySelectorAll('.hm-svc-group'), function (btn) {
       btn.onclick = function () {
@@ -21867,9 +21941,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         openGroup(group);
       };
     });
+    syncPickerChrome();
+  }
+  function syncPickerChrome() {
+    var picker = document.getElementById('hm-svc-picker');
+    if (!picker) return;
     var count = (typeof tempSelectedServices !== 'undefined' && tempSelectedServices) ? tempSelectedServices.length : 0;
-    var picked = picker.querySelector('.hm-svc-picked-h b');
+    picker.classList.toggle('has-picks', count > 0);
+    var head = picker.querySelector('.hm-svc-picked-h');
+    var hint = picker.querySelector('.hm-svc-hint');
+    var picked = head && head.querySelector('b');
     if (picked) picked.textContent = 'Đã chọn · ' + count;
+    if (head) head.hidden = count === 0;
+    if (hint) hint.hidden = count > 0;
+    var list = document.getElementById('m_service_items');
+    if (list && list.parentElement !== picker) picker.appendChild(list);
   }
 
   function decorateRows() {
@@ -21904,6 +21990,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         change.className = 'hm-svc-change';
         bar.appendChild(change);
       }
+      var nameEl = row.querySelector('.hm38-svc-name');
+      if (nameEl) nameEl.textContent = displayServiceLabel(svc);
       var teeth = String(svc.tooth || '').trim();
       chip.hidden = !teeth;
       chip.classList.toggle('is-empty', !teeth);
@@ -21913,17 +22001,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       chip.onclick = open;
       change.onclick = open;
     });
-    var picker = document.getElementById('hm-svc-picker');
-    if (picker) {
-      var picked = picker.querySelector('.hm-svc-picked-h b');
-      if (picked) picked.textContent = 'Đã chọn · ' + tempSelectedServices.length;
-    }
+    syncPickerChrome();
   }
 
   function fallback(host) {
     if (!host) return;
     host.classList.remove('hm-svc-ready');
     var picker = document.getElementById('hm-svc-picker');
+    var list = document.getElementById('m_service_items');
+    if (picker && list && picker.contains(list)) picker.parentElement.appendChild(list);
     if (picker) picker.remove();
     closeSheet();
   }
@@ -21946,11 +22032,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         picker = document.createElement('div');
         picker.id = 'hm-svc-picker';
         picker.className = 'hm-svc-picker';
-        picker.innerHTML = '<div class="hm-svc-toolbar"><h3>Dịch vụ hôm nay</h3><label class="hm-svc-search"><span aria-hidden="true">⌕</span><input id="hm-svc-q" type="search" placeholder="Tìm nhanh" autocomplete="off"></label></div><div class="hm-svc-grid"></div><div class="hm-svc-results" hidden></div><div class="hm-svc-picked-h"><b>Đã chọn · 0</b><span>Chạm ô răng để đổi vị trí</span></div><p class="hm-svc-hint">Chạm một nhóm để mở dịch vụ con, rồi chọn vị trí răng.</p>';
+        picker.innerHTML = '<div class="hm-svc-toolbar"><h3>Dịch vụ hôm nay</h3><label class="hm-svc-search"><span aria-hidden="true">⌕</span><input id="hm-svc-q" type="search" placeholder="Tìm nhanh" autocomplete="off"></label></div><div class="hm-svc-picked-h" hidden><b>Đã chọn · 0</b><span>Chạm ô răng để đổi vị trí</span></div><div class="hm-svc-grid"></div><div class="hm-svc-results" hidden></div><p class="hm-svc-hint">Chạm một nhóm để mở dịch vụ con, rồi chọn vị trí răng.</p>';
         var body = host.querySelector('.hm59-svc-body') || host;
         var list = document.getElementById('m_service_items');
         if (list && list.parentElement === body) body.insertBefore(picker, list);
         else body.appendChild(picker);
+        if (list) picker.appendChild(list);
         var input = picker.querySelector('#hm-svc-q');
         input.addEventListener('input', function () { renderPicker(); });
       }
