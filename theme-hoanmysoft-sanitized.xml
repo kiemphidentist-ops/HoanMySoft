@@ -3131,12 +3131,13 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 .hm-svc-group[data-key="implant"]{--tile:#8a6a12;--tint:#fff8e6;--line:#e0c56a}
 .hm-svc-results{display:flex;flex-direction:column;gap:8px}
 .hm-svc-results[hidden],.hm-svc-grid[hidden]{display:none!important}
-.hm-svc-hit,.hm-svc-child{display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:12px;border:1.5px solid #c5d0e4;border-radius:16px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(16,32,64,.06)}
+.hm-svc-hit,.hm-svc-child{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:10px 12px;border:1.5px solid var(--line);border-left:5px solid var(--tile);border-radius:16px;background:var(--tint);text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(16,32,64,.06)}
 .hm-svc-hit span,.hm-svc-child span{flex:1;min-width:0}
 .hm-svc-hit b,.hm-svc-child b{display:block;font-size:16px;font-weight:800;color:#0b1730}
 .hm-svc-hit small,.hm-svc-child small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
-.hm-svc-hit em,.hm-svc-child em{font-style:normal;font-size:15px;font-weight:800;color:#12305f;white-space:nowrap}
-.hm-svc-plus{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#1e3a6e;color:#fff;font-size:24px;font-weight:800;flex:none}
+.hm-svc-hit em,.hm-svc-child em{font-style:normal;font-size:15px;font-weight:800;color:#0b1730;white-space:nowrap}
+.hm-svc-badge{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--tile);color:#fff;font-style:normal;font-size:13px;font-weight:800;flex:none;letter-spacing:-.02em}
+.hm-svc-plus{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--tile,#1e3a6e);color:#fff;font-size:24px;font-weight:800;flex:none}
 .hm-svc-empty{margin:0;padding:12px;border-radius:12px;background:#f4f7fc;color:#5b6780;font-size:13.5px}
 .hm-svc-picked-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
 .hm-svc-picked-h b{font-size:15px;font-weight:800;color:#0b1730}
@@ -3151,10 +3152,13 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 .hm-svc-picker:not(.has-picks) #m_service_items{order:6}
 .hm-svc-sheet{position:fixed;inset:0;z-index:105;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,36,.45)}
 .hm-svc-sheet[hidden]{display:none!important}
-.hm-svc-card{width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#f7f9fd;box-shadow:0 -12px 40px rgba(7,13,30,.22)}
-.hm-svc-card header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-bottom:12px}
-.hm-svc-card header button{width:44px;height:44px;border:1.5px solid #c5d0e4;border-radius:14px;background:#fff;color:#12305f;font-size:22px;font-weight:800;cursor:pointer}
-.hm-svc-card header div{text-align:center}
+.hm-svc-card{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--tint);box-shadow:0 -12px 40px rgba(7,13,30,.22)}
+.hm-svc-card header{display:grid;grid-template-columns:44px 42px 1fr 44px;align-items:center;gap:8px;margin-bottom:12px}
+.hm-svc-card header button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#12305f;font-size:22px;font-weight:800;cursor:pointer}
+.hm-svc-card header .hm-svc-ico{grid-area:auto;width:42px;height:42px}
+.hm-svc-card header div{min-width:0}
+.hm-svc-card header small{white-space:normal}
+.hm-svc-card header div{text-align:left}
 .hm-svc-card header b{display:block;font-size:18px;font-weight:800;color:#0b1730}
 .hm-svc-card header small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
 .hm-svc-back{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#12284f;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
@@ -21921,7 +21925,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sheet.id = 'hm-svc-sheet';
     sheet.className = 'hm-svc-sheet';
     sheet.hidden = true;
-    sheet.innerHTML = '<div class="hm-svc-card" role="dialog" aria-modal="true" aria-labelledby="hm-svc-sheet-title"><header><button type="button" class="hm-svc-sheet-back" aria-label="Quay lại">‹</button><div><b id="hm-svc-sheet-title"></b><small>Chạm dịch vụ để thêm, rồi chọn vị trí răng</small></div><button type="button" class="hm-svc-sheet-x" aria-label="Đóng">×</button></header><div class="hm-svc-children"></div><p class="hm-svc-note">Sau khi chọn, sơ đồ “Chọn vị trí răng điều trị” sẽ mở ra như hiện nay.</p><button type="button" class="hm-svc-back">Quay lại các nhóm</button></div>';
+    sheet.innerHTML = '<div class="hm-svc-card" role="dialog" aria-modal="true" aria-labelledby="hm-svc-sheet-title"><header><button type="button" class="hm-svc-sheet-back" aria-label="Quay lại">‹</button><span class="hm-svc-ico" id="hm-svc-sheet-ico"></span><div><b id="hm-svc-sheet-title"></b><small>Chạm dịch vụ để thêm, rồi chọn vị trí răng</small></div><button type="button" class="hm-svc-sheet-x" aria-label="Đóng">×</button></header><div class="hm-svc-children"></div><p class="hm-svc-note">Sau khi chọn, sơ đồ “Chọn vị trí răng điều trị” sẽ mở ra như hiện nay.</p><button type="button" class="hm-svc-back">Quay lại các nhóm</button></div>';
     document.body.appendChild(sheet);
     sheet.addEventListener('click', function (e) {
       if (e.target === sheet) closeSheet();
@@ -21930,6 +21934,80 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sheet.querySelector('.hm-svc-sheet-x').onclick = closeSheet;
     sheet.querySelector('.hm-svc-back').onclick = closeSheet;
     return sheet;
+  }
+
+  var GROUP_TONE = {
+    'rang tre em': ['#0f6e6a', '#e7f6f4', '#8ec9c4'],
+    'trong rang su': ['#1e3a8a', '#eef2ff', '#b7c4ee'],
+    'kham va tu van': ['#1d4ed8', '#eaf1ff', '#b7ccf5'],
+    'dieu tri tuy': ['#4338ca', '#f1efff', '#c7c2f0'],
+    'tram rang': ['#0e7490', '#e7f7fb', '#9ad0de'],
+    'cao voi rang': ['#1e40af', '#eef3ff', '#b7c6ee'],
+    'nho rang': ['#9f1239', '#fff1f4', '#efb8c6'],
+    'rang gia thao lap': ['#6d28d9', '#f6f0ff', '#d4c2f3'],
+    'dinh da len rang': ['#a16207', '#fff8e8', '#e6cf8a'],
+    'gan rang su': ['#1e3a6e', '#eef3fb', '#b7c6de'],
+    'chup phim xray': ['#0f766e', '#e8f7f5', '#9ad4ce'],
+    'ham khung thao lap': ['#334155', '#f3f5f8', '#c5ced8'],
+    'tay trang rang': ['#0369a1', '#eaf6fd', '#a9d4ee'],
+    'inlay su': ['#5b21b6', '#f5f0ff', '#d0c0f0'],
+    'cat chop': ['#b45309', '#fff6eb', '#efd0a4'],
+    'cuoi ho loi': ['#9d174d', '#fff1f6', '#efbdd0'],
+    'ghep xuong': ['#3f6212', '#f3f8ea', '#c5d9a4'],
+    'nang xoang': ['#0f5f78', '#eaf6f8', '#a9d3dc'],
+    'nieng rang': ['#1e3a8a', '#eef2ff', '#c4b27a'],
+    implant: ['#8a6a12', '#fff8e6', '#e0c56a']
+  };
+  var LEVEL_TONE = [
+    ['#157a3a', '#eaf8ef', '#9fd4b0'],
+    ['#a16207', '#fff8e8', '#e6cf8a'],
+    ['#c2410c', '#fff4ec', '#f0c2a4'],
+    ['#9f1239', '#fff1f4', '#efb8c6']
+  ];
+  var CAT_TONE = [
+    ['#1e3a8a', '#eef2ff', '#b7c4ee'],
+    ['#0f766e', '#e7f6f4', '#8ec9c4'],
+    ['#9f1239', '#fff1f4', '#efb8c6'],
+    ['#a16207', '#fff8e8', '#e6cf8a'],
+    ['#6d28d9', '#f6f0ff', '#d4c2f3'],
+    ['#0369a1', '#eaf6fd', '#a9d4ee'],
+    ['#3f6212', '#f3f8ea', '#c5d9a4'],
+    ['#9d174d', '#fff1f6', '#efbdd0']
+  ];
+  function groupTone(key) {
+    return GROUP_TONE[key] || ['#1e3a6e', '#f4f7fc', '#c5d0e4'];
+  }
+  function toneStyle(tone) {
+    return '--tile:' + tone[0] + ';--tint:' + tone[1] + ';--line:' + tone[2];
+  }
+  function levelOf(item) {
+    if (item && item.level) {
+      var fromLevel = String(item.level).match(/([1-9])/);
+      if (fromLevel) return Number(fromLevel[1]);
+    }
+    var raw = String(item && item.name || '');
+    if (/\d+[.,]\d+/.test(raw)) return 0;
+    var text = fold(raw);
+    var keyed = text.match(/(?:cap do|cap|xoang|ong tuy|ong|chan|muc)\s*([1-9])\b/) || text.match(/\b([1-9])\s*(?:ong|chan|xoang|cap)\b/);
+    return keyed ? Number(keyed[1]) : 0;
+  }
+  function badgeOf(item, level) {
+    if (level) return String(level);
+    var words = cleanName(item && item.name).split(' ').filter(Boolean);
+    var token = words.length ? words[words.length - 1] : '?';
+    return token.slice(0, 2).toLocaleUpperCase('vi');
+  }
+  function childTone(item, index) {
+    var level = levelOf(item);
+    if (level) return { level: level, tone: LEVEL_TONE[Math.min(level, LEVEL_TONE.length) - 1], badge: String(level) };
+    return { level: 0, tone: CAT_TONE[index % CAT_TONE.length], badge: badgeOf(item, 0) };
+  }
+  function childRowHtml(group, item, index, kind) {
+    var look = childTone(item, index);
+    var tone = kind === 'hit' ? groupTone(group.key) : look.tone;
+    var cls = kind === 'hit' ? 'hm-svc-hit' : 'hm-svc-child';
+    var plus = kind === 'hit' ? '' : '<i class="hm-svc-plus" aria-hidden="true">+</i>';
+    return '<button type="button" class="' + cls + '" data-idx="' + index + '" data-key="' + esc(group.key) + '" style="' + toneStyle(tone) + '"><i class="hm-svc-badge" aria-hidden="true">' + esc(look.badge) + '</i><span><b>' + esc(childTitle(group, item)) + '</b><small>' + esc(group.label) + '</small></span><em>' + esc(priceText(item)) + '</em>' + plus + '</button>';
   }
 
   function openGroup(group) {
@@ -21941,10 +22019,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sheet = ensureSheet();
     sheetState.open = true;
     sheetState.groupKey = group.key;
+    var card = sheet.querySelector('.hm-svc-card');
+    var tone = groupTone(group.key);
+    card.setAttribute('data-key', group.key);
+    card.style.cssText = toneStyle(tone);
+    var ico = sheet.querySelector('#hm-svc-sheet-ico');
+    if (ico) ico.innerHTML = iconSvg(group.key);
     sheet.querySelector('#hm-svc-sheet-title').textContent = group.label;
     var box = sheet.querySelector('.hm-svc-children');
     box.innerHTML = group.items.map(function (item, idx) {
-      return '<button type="button" class="hm-svc-child" data-idx="' + idx + '"><span><b>' + esc(childTitle(group, item)) + '</b><small>' + esc(group.label) + '</small></span><em>' + esc(priceText(item)) + '</em><i class="hm-svc-plus" aria-hidden="true">+</i></button>';
+      return childRowHtml(group, item, idx, 'child');
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.hm-svc-child'), function (btn) {
       btn.onclick = function () { addService(group.items[Number(btn.getAttribute('data-idx'))]); };
@@ -21966,7 +22050,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     host.innerHTML = hits.map(function (hit, idx) {
-      return '<button type="button" class="hm-svc-hit" data-idx="' + idx + '"><span><b>' + esc(childTitle(hit.group, hit.item)) + '</b><small>' + esc(hit.group.label) + '</small></span><em>' + esc(priceText(hit.item)) + '</em></button>';
+      return childRowHtml(hit.group, hit.item, idx, 'hit');
     }).join('');
     Array.prototype.forEach.call(host.querySelectorAll('.hm-svc-hit'), function (btn) {
       btn.onclick = function () {
