@@ -21657,17 +21657,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function groupForService(svc) {
     var groups = buildGroups();
-    var name = cleanName(svc && svc.name);
+    var name = String(svc && svc.name || '');
     var price = Number(svc && svc.unitPrice) || 0;
     for (var i = 0; i < groups.length; i++) {
       for (var j = 0; j < groups[i].items.length; j++) {
         var item = groups[i].items[j];
-        if (cleanName(item.name) === name && Number(item.price) === price) return { group: groups[i], item: item };
+        if (item.name === name && Number(item.price) === price) return { group: groups[i], item: item };
       }
     }
     for (var a = 0; a < groups.length; a++) {
       for (var b = 0; b < groups[a].items.length; b++) {
-        if (cleanName(groups[a].items[b].name) === name) return { group: groups[a], item: groups[a].items[b] };
+        if (groups[a].items[b].name === name) return { group: groups[a], item: groups[a].items[b] };
       }
     }
     return null;
@@ -21684,32 +21684,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return groupLabel + ' · ' + shown;
   }
 
+  function priceRawFor(name, price) {
+    if (typeof SERVICES_DATA === 'undefined' || !SERVICES_DATA) return undefined;
+    for (var i = 0; i < SERVICES_DATA.length; i++) {
+      var items = SERVICES_DATA[i] && SERVICES_DATA[i].items || [];
+      for (var j = 0; j < items.length; j++) {
+        if (items[j] && items[j].name === name && Number(items[j].price) === Number(price)) return items[j].priceRaw;
+      }
+    }
+    return undefined;
+  }
+  function itemFromOption(op) {
+    if (!op || !op.value) return null;
+    var value = String(op.value);
+    var cut = value.indexOf('|');
+    var name = cut >= 0 ? value.slice(0, cut) : value;
+    if (!name) return null;
+    var price = cut >= 0 ? (Number(value.slice(cut + 1)) || 0) : 0;
+    return { name: name, price: price, priceRaw: priceRawFor(name, price), optionIndex: op.index, optionValue: value };
+  }
   function sourceGroups() {
+    var sel = document.getElementById('m_service_select');
+    if (!sel) return [];
     var groups = [];
-    if (typeof SERVICES_DATA !== 'undefined' && SERVICES_DATA && SERVICES_DATA.length) {
-      SERVICES_DATA.forEach(function (g) {
-        if (!g || !g.items || !g.items.length) return;
-        groups.push({
-          category: cleanName(g.category),
-          items: g.items.filter(function (it) { return it && cleanName(it.name); }).map(function (it) {
-            return { name: cleanName(it.name), price: Number(it.price) || 0, priceRaw: it.priceRaw, taxCat: it.taxCat };
-          })
-        });
-      });
-    }
-    if (!groups.length) {
-      var sel = document.getElementById('m_service_select');
-      if (!sel) return [];
-      Array.prototype.forEach.call(sel.querySelectorAll('optgroup'), function (og) {
+    var loose = [];
+    Array.prototype.forEach.call(sel.children, function (node) {
+      if (node.tagName === 'OPTGROUP') {
         var items = [];
-        Array.prototype.forEach.call(og.querySelectorAll('option'), function (op) {
-          var parts = String(op.value || '').split('|');
-          if (!parts[0]) return;
-          items.push({ name: parts[0], price: Number(parts[1]) || 0 });
+        Array.prototype.forEach.call(node.children, function (op) {
+          var item = itemFromOption(op);
+          if (item) items.push(item);
         });
-        if (items.length) groups.push({ category: cleanName(og.label), items: items });
-      });
-    }
+        if (items.length) groups.push({ category: node.label || '', items: items });
+      } else if (node.tagName === 'OPTION') {
+        var looseItem = itemFromOption(node);
+        if (looseItem) loose.push(looseItem);
+      }
+    });
+    if (loose.length) groups.push({ category: 'Dịch vụ', items: loose });
     return groups;
   }
 
@@ -21735,6 +21747,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           price: it.price,
           priceRaw: it.priceRaw,
           taxCat: it.taxCat,
+          optionIndex: it.optionIndex,
+          optionValue: it.optionValue,
           level: level,
           groupLabel: map[key].label
         });
@@ -21758,16 +21772,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   window.hmBuildServiceGroups = buildGroups;
 
-  function findOption(select, name, price) {
-    var want = String(name) + '|' + String(price);
-    for (var i = 0; i < select.options.length; i++) {
-      if (select.options[i].value === want) return select.options[i];
+  function optionForItem(select, item) {
+    if (!select || !item) return null;
+    if (item.optionIndex != null && select.options[item.optionIndex] && select.options[item.optionIndex].value === item.optionValue) {
+      return select.options[item.optionIndex];
     }
-    for (var j = 0; j < select.options.length; j++) {
-      var parts = String(select.options[j].value || '').split('|');
-      if (parts[0] === name && Number(parts[1]) === Number(price)) return select.options[j];
+    if (item.optionValue) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === item.optionValue) return select.options[i];
+      }
     }
     return null;
+  }
+  function failAdd(reason) {
+    var host = document.querySelector('.hm38-today') || document.getElementById('m_service_select');
+    fallback(host && host.classList && host.classList.contains('hm38-today') ? host : document.querySelector('.hm38-today'));
+    if (typeof window.showToast === 'function') window.showToast('Không thêm được dịch vụ từ nhóm. Hãy chọn lại bằng danh sách cũ.', 'error', 6000);
+    console.warn('[HM-88] add failed', reason || '');
   }
 
   function closeSheet() {
@@ -21808,20 +21829,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function addService(item) {
-    var select = document.getElementById('m_service_select');
-    if (!select || typeof window.handleMultiServiceAdd !== 'function') return;
-    var option = findOption(select, item.name, item.price);
-    if (!option) return;
-    var before = (typeof tempSelectedServices !== 'undefined' && tempSelectedServices) ? tempSelectedServices.length : 0;
-    select.value = option.value;
-    window.handleMultiServiceAdd(select);
-    closeSheet();
-    var search = document.getElementById('hm-svc-q');
-    if (search && search.value) {
-      search.value = '';
-      renderPicker();
+    try {
+      var select = document.getElementById('m_service_select');
+      if (!select || typeof window.handleMultiServiceAdd !== 'function') throw new Error('missing select');
+      var option = optionForItem(select, item);
+      if (!option) throw new Error('option not found');
+      var before = (typeof tempSelectedServices !== 'undefined' && tempSelectedServices) ? tempSelectedServices.length : 0;
+      select.selectedIndex = option.index;
+      if (select.value !== option.value) throw new Error('option not selected');
+      window.handleMultiServiceAdd(select);
+      if (!tempSelectedServices || tempSelectedServices.length <= before) throw new Error('row not added');
+      var added = tempSelectedServices[tempSelectedServices.length - 1];
+      var cut = String(option.value).indexOf('|');
+      var exactName = cut >= 0 ? option.value.slice(0, cut) : option.value;
+      var exactPrice = cut >= 0 ? (Number(String(option.value).slice(cut + 1)) || 0) : 0;
+      if (!added || added.name !== exactName || Number(added.unitPrice) !== exactPrice) throw new Error('row mismatch');
+      closeSheet();
+      var search = document.getElementById('hm-svc-q');
+      if (search && search.value) {
+        search.value = '';
+        renderPicker();
+      }
+      openTeethForLast(before);
+    } catch (err) {
+      failAdd(err && err.message);
     }
-    openTeethForLast(before);
   }
 
   function iconSvg(key) {
