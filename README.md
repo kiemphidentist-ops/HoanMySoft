@@ -1,17 +1,17 @@
 # HoanMySoft — bản lưu GitHub đã làm sạch
 
-Bản sao theme Blogger của HoanMySoft (phần mềm quản lý phòng khám nha khoa), đã làm sạch bí mật để lưu trữ mã nguồn an toàn. Nhánh này nâng bộ chọn dịch vụ lên phiên bản `20261230v17`. Theme live lúc lấy mã nguồn là `20261229v15` trên https://www.hoanmysoft.com.
+Bản sao theme Blogger của HoanMySoft (phần mềm quản lý phòng khám nha khoa), đã làm sạch bí mật để lưu trữ mã nguồn an toàn. Nhánh này nâng bộ chọn dịch vụ lên phiên bản `20261230v18`. Theme live lúc lấy mã nguồn là `20261229v15` trên https://www.hoanmysoft.com.
 
 ## Nguồn
 
 - Theme gốc live Blogger phiên bản `20261229v15` lấy từ https://www.hoanmysoft.com ngày 29/12/2026.
 - File gốc (chưa làm sạch): 1.953.251 byte, SHA256 `e3636b5c6083f6182db4c726b0919bc12833da2e1307dce2a4067498d4658a92`.
-- Phiên bản trong theme nhánh này: meta `hm-version` và `window.HM_VERSION` đều là `20261230v17`.
+- Phiên bản trong theme nhánh này: meta `hm-version` và `window.HM_VERSION` đều là `20261230v18`.
 - Bước Điều trị dùng lưới nhóm dịch vụ dựng từ bảng giá của phòng khám. Ô `#m_service_select` vẫn còn để tương thích; nếu bộ chọn mới không khởi tạo được thì dropdown cũ hiện lại.
 
 ## File trong thư mục
 
-- `theme-hoanmysoft-sanitized.xml` — theme đã làm sạch, XML parse được. Bản `20261230v17` thêm bộ chọn dịch vụ theo nhóm trên nền theme live `20261229v15`.
+- `theme-hoanmysoft-sanitized.xml` — theme đã làm sạch, XML parse được. Bản `20261230v18` thêm bộ chọn dịch vụ theo nhóm trên nền theme live `20261229v15`.
 - `README.md` — file này.
 
 ## Đã làm sạch gì
@@ -38,6 +38,6 @@ Repo này **không** chứa mã Cloud Functions, cấu hình Functions, hay Fire
 1. Lấy `theme-hoanmysoft-sanitized.xml`, thay `__REPLACE_WITH_SECRET__` bằng Firebase Web API key của môi trường đích (lấy từ Firebase Console). Không dùng lại khóa cũ nếu đã xoay khóa.
 2. Bảo đảm project Firebase đích đã triển khai các Cloud Functions (`clinicLogin` và các hàm liên quan ở trên) cùng Firestore Security Rules tương ứng với site live. Các thành phần máy chủ này không nằm trong repo.
 3. Sao lưu theme hiện tại trên Blogger trước khi thay.
-4. Dán theme vào Blogger (Chủ đề → Tùy chỉnh → Chỉnh sửa HTML) hoặc khôi phục từ file, rồi kiểm tra trang chủ và một bài viết. Xác nhận meta `hm-version` là `20261230v17`.
+4. Dán theme vào Blogger (Chủ đề → Tùy chỉnh → Chỉnh sửa HTML) hoặc khôi phục từ file, rồi kiểm tra trang chủ và một bài viết. Xác nhận meta `hm-version` là `20261230v18`.
 5. Kiểm tra đăng nhập phòng khám (`clinicLogin`), bệnh án, lịch hẹn, labo và phân quyền chi nhánh trên dữ liệu thử trước khi dùng thật.
 6. Nếu cần tải ảnh hoặc thanh toán SaaS tự động, cấu hình `IMGBB_API_KEY` / `SAAS_PAYMENT_TOKEN` ở phía máy chủ hoặc secret store; không ghi khóa thật vào theme.

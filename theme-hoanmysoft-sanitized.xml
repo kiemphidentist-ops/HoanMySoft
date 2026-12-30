@@ -16,7 +16,7 @@
     <meta content='no-cache' http-equiv='Pragma'/>
     <meta content='0' http-equiv='Expires'/>
     <meta charset='UTF-8'/>
-    <meta content='20261230v17' name='hm-version'/>
+    <meta content='20261230v18' name='hm-version'/>
     <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
     <b:if cond='data:view.isHomepage'><title>Hoàn Mỹ CRM &#8211; Phần mềm quản lý phòng khám nha khoa | HoanMySoft</title><b:else/><title><data:blog.pageTitle/></title></b:if>
     <meta content='Phần mềm quản lý phòng khám nha khoa Hoàn Mỹ CRM: hồ sơ bệnh án, lịch hẹn tái khám, doanh thu – công nợ, sổ quỹ, kho vật tư, labo, chấm công. Chạy trên điện thoại và máy tính, nhiều chi nhánh. Dùng thử miễn phí 7 ngày.' name='description'/>
@@ -99,7 +99,7 @@
 
     <script>
         //<![CDATA[
-        window.HM_VERSION = '20261230v17';
+        window.HM_VERSION = '20261230v18';
         //]]>
     </script>
     <style>
@@ -2347,6 +2347,7 @@ html.hm77 .hm80-form input::placeholder,html.hm77 .hm80-form textarea::placehold
 html.hm77 .hm80-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 html.hm77 #modal-content .hm80-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border:1px solid #cfd7e6;border-radius:22px;background:#fff;font-size:14.5px;font-weight:500;color:var(--ink)}
 html.hm77 #modal-content .hm80-chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:600}
+html.hm77 #modal-content .hm80-chip.hm80-pick-day,html.hm77 #modal-content .hm80-chip.hm80-pick-day[aria-pressed=false]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:600}
 .hm80-chip svg{width:16px;height:16px;color:var(--blue)}
 html.hm77 .hm80-foot{display:grid;flex:none;grid-template-columns:1fr 1.5fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -6px 24px rgba(12,33,80,.1);font-family:'Be Vietnam Pro',sans-serif}
 .hm80-foot p{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-weight:500;color:#3b4660}
@@ -19068,6 +19069,7 @@ window.hm76AfterOpen=hm76AfterOpen;
       ['Không hẹn', function () { return status.value !== 'scheduled'; }, function () { set('completed'); }]
     ];
     var chips = list.map(function (x) { return chip(x[0], x[2]); });
+    chips[0].classList.add('hm80-pick-day');
     function show() { list.forEach(function (x, i) { press(chips[i], x[1]()); }); field.classList.toggle('hm80-dated', status.value === 'scheduled'); }
     status.addEventListener('change', show); date.addEventListener('change', show); show();
     field.prepend(el('h3', 'hm80-title', 'Hẹn tái khám'), chipBox('Hẹn tái khám', chips));
