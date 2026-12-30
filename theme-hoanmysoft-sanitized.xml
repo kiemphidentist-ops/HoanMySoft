@@ -16,7 +16,7 @@
     <meta content='no-cache' http-equiv='Pragma'/>
     <meta content='0' http-equiv='Expires'/>
     <meta charset='UTF-8'/>
-    <meta content='20261229v15' name='hm-version'/>
+    <meta content='20261230v18' name='hm-version'/>
     <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
     <b:if cond='data:view.isHomepage'><title>Hoàn Mỹ CRM &#8211; Phần mềm quản lý phòng khám nha khoa | HoanMySoft</title><b:else/><title><data:blog.pageTitle/></title></b:if>
     <meta content='Phần mềm quản lý phòng khám nha khoa Hoàn Mỹ CRM: hồ sơ bệnh án, lịch hẹn tái khám, doanh thu – công nợ, sổ quỹ, kho vật tư, labo, chấm công. Chạy trên điện thoại và máy tính, nhiều chi nhánh. Dùng thử miễn phí 7 ngày.' name='description'/>
@@ -99,7 +99,7 @@
 
     <script>
         //<![CDATA[
-        window.HM_VERSION = '20261229v15';
+        window.HM_VERSION = '20261230v18';
         //]]>
     </script>
     <style>
@@ -2347,6 +2347,8 @@ html.hm77 .hm80-form input::placeholder,html.hm77 .hm80-form textarea::placehold
 html.hm77 .hm80-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 html.hm77 #modal-content .hm80-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border:1px solid #cfd7e6;border-radius:22px;background:#fff;font-size:14.5px;font-weight:500;color:var(--ink)}
 html.hm77 #modal-content .hm80-chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:600}
+html.hm77 #modal-content .hm80-chip.hm80-pick-day[aria-pressed=false]{border-color:#9db7e6;background:#e7f0ff;color:#17408f;font-weight:600}
+html.hm77 #modal-content .hm80-chip.hm80-pick-day[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:600}
 .hm80-chip svg{width:16px;height:16px;color:var(--blue)}
 html.hm77 .hm80-foot{display:grid;flex:none;grid-template-columns:1fr 1.5fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -6px 24px rgba(12,33,80,.1);font-family:'Be Vietnam Pro',sans-serif}
 .hm80-foot p{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-weight:500;color:#3b4660}
@@ -3087,6 +3089,113 @@ html.hm77 body.hm77-in #dashboard-body td{font-size:14.5px}
 <link href='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMNpu_NK9G_Ixg6AXMeXqhskqbCOaoBsc3o8Cs8FlT7HC0iNCbQHkZ6FQ9l81-IMN4NTHgLXekeR8kVMuB1lCeGnI-3ByBHQtu_uxQu61i8LK1RoSBP5smTS4RAFWDjDV2OPabo0cF1NqN_QxHMS3tKdVEdykF_-Dx-ttTO3OEX-zIgcTKpZVGUd4af1f_/s1600/bieu-tuong-1024.png' rel='apple-touch-icon' sizes='180x180'/>
 <link href='data:image/webp;base64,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' rel='icon' sizes='32x32' type='image/webp'/>
 <link href='data:image/webp;base64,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' rel='icon' sizes='192x192' type='image/webp'/>
+    <style id='hm-svc-picker-css'>
+        /*<![CDATA[*/
+/* [HM-88] Bộ chọn dịch vụ theo nhóm — lưới nút, tìm nhanh, bảng con */
+.hm-svc-picker{display:flex;flex-direction:column;gap:10px;width:100%}
+.hm-svc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hm-svc-toolbar h3{margin:0;font-size:17px;font-weight:800;color:#0b1730;white-space:nowrap}
+.hm-svc-search{flex:1 1 140px;min-width:0}
+.hm-svc-search input{width:100%;min-width:0}
+.hm-svc-search{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid #1e3a6e;border-radius:14px;background:#fff;color:#12305f;box-shadow:0 1px 0 rgba(15,32,68,.08)}
+.hm-svc-search span{font-size:16px;font-weight:800;color:#12305f}
+.hm-svc-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:700 14px/1.2 'Be Vietnam Pro',sans-serif;color:#0b1730}
+.hm-svc-search input::placeholder{color:#3d4d6b;font-weight:600}
+.hm-svc-search:focus-within{box-shadow:0 0 0 3px rgba(212,175,55,.45)}
+.hm-svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-svc-group{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;display:grid;grid-template-columns:42px 1fr auto;grid-template-areas:"ico . go" "name name name" "sub sub sub";column-gap:8px;row-gap:2px;align-items:center;min-height:92px;padding:10px 10px 11px;border:1.5px solid var(--line);border-radius:16px;background:var(--tint);text-align:left;box-shadow:0 2px 0 rgba(16,32,64,.08),0 8px 16px rgba(16,32,64,.06);cursor:pointer}
+.hm-svc-group:active{transform:scale(.985)}
+.hm-svc-group:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+.hm-svc-ico{grid-area:ico;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--tile);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.hm-svc-ico svg{width:26px;height:26px;stroke-width:2.1}
+.hm-svc-group b{grid-area:name;margin-top:4px;font-size:15px;font-weight:800;color:#0b1730;line-height:1.25;letter-spacing:-.01em}
+.hm-svc-group small{grid-area:sub;font-size:12.5px;font-weight:700;color:#243656}
+.hm-svc-go{grid-area:go;justify-self:end;color:#1e3a6e;font-size:20px;font-weight:800;line-height:1}
+.hm-svc-group[data-key="rang tre em"]{--tile:#0f6e6a;--tint:#e7f6f4;--line:#8ec9c4}
+.hm-svc-group[data-key="trong rang su"]{--tile:#1e3a8a;--tint:#eef2ff;--line:#b7c4ee}
+.hm-svc-group[data-key="kham va tu van"]{--tile:#1d4ed8;--tint:#eaf1ff;--line:#b7ccf5}
+.hm-svc-group[data-key="dieu tri tuy"]{--tile:#4338ca;--tint:#f1efff;--line:#c7c2f0}
+.hm-svc-group[data-key="tram rang"]{--tile:#0e7490;--tint:#e7f7fb;--line:#9ad0de}
+.hm-svc-group[data-key="cao voi rang"]{--tile:#1e40af;--tint:#eef3ff;--line:#b7c6ee}
+.hm-svc-group[data-key="nho rang"]{--tile:#9f1239;--tint:#fff1f4;--line:#efb8c6}
+.hm-svc-group[data-key="rang gia thao lap"]{--tile:#6d28d9;--tint:#f6f0ff;--line:#d4c2f3}
+.hm-svc-group[data-key="dinh da len rang"]{--tile:#a16207;--tint:#fff8e8;--line:#e6cf8a}
+.hm-svc-group[data-key="gan rang su"]{--tile:#1e3a6e;--tint:#eef3fb;--line:#b7c6de}
+.hm-svc-group[data-key="chup phim xray"]{--tile:#0f766e;--tint:#e8f7f5;--line:#9ad4ce}
+.hm-svc-group[data-key="ham khung thao lap"]{--tile:#334155;--tint:#f3f5f8;--line:#c5ced8}
+.hm-svc-group[data-key="tay trang rang"]{--tile:#0369a1;--tint:#eaf6fd;--line:#a9d4ee}
+.hm-svc-group[data-key="inlay su"]{--tile:#5b21b6;--tint:#f5f0ff;--line:#d0c0f0}
+.hm-svc-group[data-key="cat chop"]{--tile:#b45309;--tint:#fff6eb;--line:#efd0a4}
+.hm-svc-group[data-key="cuoi ho loi"]{--tile:#9d174d;--tint:#fff1f6;--line:#efbdd0}
+.hm-svc-group[data-key="ghep xuong"]{--tile:#3f6212;--tint:#f3f8ea;--line:#c5d9a4}
+.hm-svc-group[data-key="nang xoang"]{--tile:#0f5f78;--tint:#eaf6f8;--line:#a9d3dc}
+.hm-svc-group[data-key="nieng rang"]{--tile:#1e3a8a;--tint:#eef2ff;--line:#c4b27a}
+.hm-svc-group[data-key="implant"]{--tile:#8a6a12;--tint:#fff8e6;--line:#e0c56a}
+.hm-svc-results{display:flex;flex-direction:column;gap:8px}
+.hm-svc-results[hidden],.hm-svc-grid[hidden]{display:none!important}
+.hm-svc-hit,.hm-svc-child{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;display:flex;align-items:center;gap:10px;width:100%;min-height:68px;padding:10px 12px;border:1.5px solid var(--line);border-left:5px solid var(--tile);border-radius:16px;background:var(--tint);text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(16,32,64,.06)}
+.hm-svc-hit span,.hm-svc-child span{flex:1;min-width:0}
+.hm-svc-hit b,.hm-svc-child b{display:block;font-size:16px;font-weight:800;color:#0b1730}
+.hm-svc-hit small,.hm-svc-child small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
+.hm-svc-hit em,.hm-svc-child em{font-style:normal;font-size:15px;font-weight:800;color:#0b1730;white-space:nowrap}
+.hm-svc-badge{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--tile);color:#fff;font-style:normal;font-size:13px;font-weight:800;flex:none;letter-spacing:-.02em}
+.hm-svc-plus{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--tile,#1e3a6e);color:#fff;font-size:24px;font-weight:800;flex:none}
+.hm-svc-empty{margin:0;padding:12px;border-radius:12px;background:#f4f7fc;color:#5b6780;font-size:13.5px}
+.hm-svc-picked-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
+.hm-svc-picked-h b{font-size:15px;font-weight:800;color:#0b1730}
+.hm-svc-picked-h span{font-size:12.5px;font-weight:700;color:#243656}
+.hm-svc-hint{margin:0;padding:10px 12px;border-radius:12px;background:#eef3fb;color:#243656;font-size:13px;font-weight:600;line-height:1.45}
+.hm-svc-hint[hidden],.hm-svc-picked-h[hidden]{display:none!important}
+.hm-svc-picker.has-picks #m_service_items{order:3}
+.hm-svc-picker .hm-svc-toolbar{order:1}
+.hm-svc-picker .hm-svc-picked-h{order:2}
+.hm-svc-picker .hm-svc-grid,.hm-svc-picker .hm-svc-results{order:4}
+.hm-svc-picker .hm-svc-hint{order:5}
+.hm-svc-picker:not(.has-picks) #m_service_items{order:6}
+.hm-svc-sheet{position:fixed;inset:0;z-index:105;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,36,.45)}
+.hm-svc-sheet[hidden]{display:none!important}
+.hm-svc-card{--tile:#1e3a6e;--tint:#f4f7fc;--line:#c5d0e4;width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--tint);box-shadow:0 -12px 40px rgba(7,13,30,.22)}
+.hm-svc-card header{display:grid;grid-template-columns:44px 42px 1fr 44px;align-items:center;gap:8px;margin-bottom:12px}
+.hm-svc-card header button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#12305f;font-size:22px;font-weight:800;cursor:pointer}
+.hm-svc-card header .hm-svc-ico{grid-area:auto;width:42px;height:42px}
+.hm-svc-card header div{min-width:0}
+.hm-svc-card header small{white-space:normal}
+.hm-svc-card header div{text-align:left}
+.hm-svc-card header b{display:block;font-size:18px;font-weight:800;color:#0b1730}
+.hm-svc-card header small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#243656}
+.hm-svc-back{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#12284f;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.hm-svc-note{margin:10px 0 0;padding:10px 12px;border:1px solid #e0c56a;border-radius:12px;background:#fff6d8;color:#5c4308;font-size:13px;font-weight:700;line-height:1.4}
+.hm-svc-toothbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.hm-svc-tooth-src{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;border:0!important;pointer-events:none!important}
+.hm-svc-tooth{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid #c9a227;border-radius:12px;background:#f6d56a;color:#3d2c00;font-size:13.5px;font-weight:800;cursor:pointer}
+.hm-svc-tooth[hidden]{display:none!important}
+.hm-svc-tooth.is-empty{background:#fff;border:1.5px dashed #1e3a6e;color:#12305f}
+.hm-svc-change{min-height:40px;padding:0 12px;border:1.5px solid #1e3a6e;border-radius:12px;background:#e7eefc;color:#12305f;font-size:13.5px;font-weight:800;cursor:pointer}
+.hm-svc-ready #m_service_select,
+html.hm77 #modal-content .hm80-form.hm-svc-ready #m_service_select,
+html.hm77 #modal-content#modal-content .hm80-form .hm-svc-ready #m_service_select{
+  position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;border:0!important;opacity:0!important;pointer-events:none!important
+}
+.hm-svc-ready .hm59-svc-head .hm38-today-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#modal-teeth .hm-svc-just{margin:0 0 10px;padding:10px 12px;border:1px solid #f0d47a;border-radius:14px;background:#fff8e6}
+#modal-teeth .hm-svc-just small{display:block;font-size:12px;color:#8a690c;font-weight:600}
+#modal-teeth .hm-svc-just b{display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-size:15px;color:#12203a}
+#modal-teeth .hm-svc-just em{font-style:normal;color:#17408f}
+@media screen and (min-width:768px){
+  .hm-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hm-svc-search input{width:100%}
+  .hm-svc-sheet{align-items:center;padding:24px}
+  .hm-svc-card{border-radius:22px;max-height:80vh}
+  .hm-svc-group{min-height:96px}
+}
+@media screen and (max-width:370px){
+  .hm-svc-group{min-height:96px;padding:9px}
+  .hm-svc-group b{font-size:14px}
+  .hm-svc-search input{width:100%}
+}
+
+        /*]]>*/
+    </style>
 </head>
 <body class='bg-brand-bg text-gray-800 font-crm relative hm-logged-out'>
 
@@ -4745,10 +4854,13 @@ crmData.medicalRecords.forEach(m => {
                     if (cols.length >= 3) {
                         const category = cols[0].trim();
                         const name = cols[1].trim();
-                        const price = parseInt(cols[2].replace(/\D/g, ''), 10) || 0;
+                        const priceRaw = String(cols[2] || '').trim();
+                        const price = parseInt(priceRaw.replace(/\D/g, ''), 10) || 0;
                         if (category && name) {
                             if (!grouped[category]) grouped[category] = [];
-                            grouped[category].push((cols.length > 3 && String(cols[3] || '').trim()) ? { name, price, taxCat: String(cols[3]).trim().toUpperCase() } : { name, price }); // [HM-27] cột 4 = nhóm thuế (tùy chọn)
+                            const row = (cols.length > 3 && String(cols[3] || '').trim()) ? { name, price, taxCat: String(cols[3]).trim().toUpperCase() } : { name, price }; // [HM-27] cột 4 = nhóm thuế (tùy chọn)
+                            if (!/\d/.test(priceRaw)) row.priceRaw = priceRaw;
+                            grouped[category].push(row);
                         }
                     }
                 }
@@ -18958,6 +19070,7 @@ window.hm76AfterOpen=hm76AfterOpen;
       ['Không hẹn', function () { return status.value !== 'scheduled'; }, function () { set('completed'); }]
     ];
     var chips = list.map(function (x) { return chip(x[0], x[2]); });
+    chips[0].classList.add('hm80-pick-day');
     function show() { list.forEach(function (x, i) { press(chips[i], x[1]()); }); field.classList.toggle('hm80-dated', status.value === 'scheduled'); }
     status.addEventListener('change', show); date.addEventListener('change', show); show();
     field.prepend(el('h3', 'hm80-title', 'Hẹn tái khám'), chipBox('Hẹn tái khám', chips));
@@ -21471,6 +21584,646 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var boot = function () { showPublic(token); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
+  }
+})();
+
+
+// [HM-88] Bộ chọn dịch vụ theo nhóm. Giữ #m_service_select và sơ đồ răng sẵn có.
+(function () {
+  'use strict';
+  if (window.__hmSvcPicker) return;
+  window.__hmSvcPicker = 1;
+
+  var PREFERRED = [
+    { key: 'rang tre em', label: 'Răng trẻ em', aliases: [] },
+    { key: 'trong rang su', label: 'Trồng răng sứ', aliases: ['trong rang su co dinh'] },
+    { key: 'kham va tu van', label: 'Khám và tư vấn', aliases: [] },
+    { key: 'dieu tri tuy', label: 'Điều trị tủy', aliases: [] },
+    { key: 'tram rang', label: 'Trám răng', aliases: [] },
+    { key: 'cao voi rang', label: 'Cạo vôi răng', aliases: [] },
+    { key: 'nho rang', label: 'Nhổ răng', aliases: [] },
+    { key: 'rang gia thao lap', label: 'Răng giả tháo lắp', aliases: [] },
+    { key: 'dinh da len rang', label: 'Đính đá lên răng', aliases: [] },
+    { key: 'gan rang su', label: 'Gắn răng sứ', aliases: [] },
+    { key: 'chup phim xray', label: 'Chụp phim Xray', aliases: ['chup phim x quang', 'chup phim x-ray'] },
+    { key: 'ham khung thao lap', label: 'Hàm khung tháo lắp', aliases: [] },
+    { key: 'tay trang rang', label: 'Tẩy trắng răng', aliases: [] },
+    { key: 'inlay su', label: 'Inlay sứ', aliases: [] },
+    { key: 'cat chop', label: 'Cắt chóp', aliases: [] },
+    { key: 'cuoi ho loi', label: 'Cười hở lợi', aliases: ['phau thuat cuoi ho loi'] },
+    { key: 'ghep xuong', label: 'Ghép xương', aliases: [] },
+    { key: 'nang xoang', label: 'Nâng xoang', aliases: ['nang xoong'] },
+    { key: 'nieng rang', label: 'Niềng răng', aliases: [] },
+    { key: 'implant', label: 'Implant', aliases: ['cay implant'] }
+  ];
+  var LAST = { 'nieng rang': 1, implant: 1 };
+  var sheetState = { groupKey: '', open: false };
+
+  function fold(value) {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'd')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+  function cleanName(value) {
+    return String(value || '').replace(/\s+/g, ' ').trim();
+  }
+  function money(n) {
+    if (typeof formatCurrency === 'function') return formatCurrency(n);
+    return Number(n || 0).toLocaleString('vi-VN') + 'đ';
+  }
+  function esc(v) {
+    return window.esc ? window.esc(v) : String(v == null ? '' : v);
+  }
+  function canonicalKey(raw) {
+    var folded = fold(raw);
+    if (!folded) return '';
+    if (folded === 'nieng rang' || /^nieng rang cap [123]$/.test(folded) || folded.indexOf('nieng rang ') === 0) return 'nieng rang';
+    if (folded === 'implant' || folded === 'cay implant') return 'implant';
+    for (var i = 0; i < PREFERRED.length; i++) {
+      var item = PREFERRED[i];
+      if (folded === item.key) return item.key;
+      for (var j = 0; j < item.aliases.length; j++) if (folded === item.aliases[j]) return item.key;
+    }
+    return folded;
+  }
+  function preferredLabel(key) {
+    for (var i = 0; i < PREFERRED.length; i++) if (PREFERRED[i].key === key) return PREFERRED[i].label;
+    return '';
+  }
+  function levelLabel(rawGroup) {
+    var m = fold(rawGroup).match(/cap\s*([123])/);
+    return m ? ('Cấp ' + m[1]) : '';
+  }
+  function unpriced(item) {
+    if (!item) return false;
+    if (item.priceRaw != null && String(item.priceRaw).replace(/\D/g, '') === '') return true;
+    return false;
+  }
+  function teethActionLabel(svc) {
+    return String(svc && svc.tooth || '').trim() ? 'Đổi răng' : 'Chọn răng';
+  }
+  function priceText(item) {
+    if (unpriced(item)) return 'chưa có giá';
+    return money(item.price);
+  }
+  function subtitle(group) {
+    var n = group.items.length;
+    if (n === 1) return 'Thêm ngay · ' + priceText(group.items[0]);
+    if (group.key === 'trong rang su') return n + ' loại sứ';
+    if (group.key === 'tram rang') return n + ' mức xoang';
+    if (group.key === 'cao voi rang' || group.key === 'cuoi ho loi' || group.key === 'nieng rang') return n + ' cấp độ';
+    return n + ' dịch vụ';
+  }
+  function capFirst(value) {
+    var text = cleanName(value);
+    if (!text) return '';
+    return text.charAt(0).toLocaleUpperCase('vi') + text.slice(1);
+  }
+  function childTitle(group, item) {
+    var base = capFirst(item.name);
+    if (group.key === 'nieng rang' && item.level) {
+      if (fold(base).indexOf('cap ' + item.level.slice(-1)) >= 0) return base;
+      return 'Niềng răng ' + item.level.toLowerCase() + ' · ' + base;
+    }
+    return base;
+  }
+  function groupForService(svc) {
+    var groups = buildGroups();
+    var name = String(svc && svc.name || '');
+    var price = Number(svc && svc.unitPrice) || 0;
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].items.length; j++) {
+        var item = groups[i].items[j];
+        if (item.name === name && Number(item.price) === price) return { group: groups[i], item: item };
+      }
+    }
+    for (var a = 0; a < groups.length; a++) {
+      for (var b = 0; b < groups[a].items.length; b++) {
+        if (groups[a].items[b].name === name) return { group: groups[a], item: groups[a].items[b] };
+      }
+    }
+    return null;
+  }
+  function displayServiceLabel(svc) {
+    var shown = capFirst(svc && svc.name);
+    var found = groupForService(svc);
+    if (!found) return shown;
+    var groupLabel = found.group.label;
+    if (found.group.key === 'nieng rang' && found.item.level && fold(shown).indexOf('nieng rang') < 0) {
+      groupLabel = 'Niềng răng ' + found.item.level.toLowerCase();
+    }
+    if (fold(shown).indexOf(fold(groupLabel)) >= 0 || fold(shown).indexOf(fold(found.group.label)) >= 0) return shown;
+    return groupLabel + ' · ' + shown;
+  }
+
+  function priceRawFor(name, price) {
+    if (typeof SERVICES_DATA === 'undefined' || !SERVICES_DATA) return undefined;
+    for (var i = 0; i < SERVICES_DATA.length; i++) {
+      var items = SERVICES_DATA[i] && SERVICES_DATA[i].items || [];
+      for (var j = 0; j < items.length; j++) {
+        if (items[j] && items[j].name === name && Number(items[j].price) === Number(price)) return items[j].priceRaw;
+      }
+    }
+    return undefined;
+  }
+  function itemFromOption(op) {
+    if (!op || !op.value) return null;
+    var value = String(op.value);
+    var cut = value.indexOf('|');
+    var name = cut >= 0 ? value.slice(0, cut) : value;
+    if (!name) return null;
+    var price = cut >= 0 ? (Number(value.slice(cut + 1)) || 0) : 0;
+    return { name: name, price: price, priceRaw: priceRawFor(name, price), optionIndex: op.index, optionValue: value };
+  }
+  function sourceGroups() {
+    var sel = document.getElementById('m_service_select');
+    if (!sel) return [];
+    var groups = [];
+    var loose = [];
+    Array.prototype.forEach.call(sel.children, function (node) {
+      if (node.tagName === 'OPTGROUP') {
+        var items = [];
+        Array.prototype.forEach.call(node.children, function (op) {
+          var item = itemFromOption(op);
+          if (item) items.push(item);
+        });
+        if (items.length) groups.push({ category: node.label || '', items: items });
+      } else if (node.tagName === 'OPTION') {
+        var looseItem = itemFromOption(node);
+        if (looseItem) loose.push(looseItem);
+      }
+    });
+    if (loose.length) groups.push({ category: 'Dịch vụ', items: loose });
+    return groups;
+  }
+
+  function buildGroups() {
+    var map = {};
+    var order = [];
+    sourceGroups().forEach(function (g) {
+      var key = canonicalKey(g.category);
+      if (!key) return;
+      if (!map[key]) {
+        map[key] = {
+          key: key,
+          label: preferredLabel(key) || g.category,
+          raw: g.category,
+          items: []
+        };
+        order.push(key);
+      }
+      var level = key === 'nieng rang' ? levelLabel(g.category) : '';
+      g.items.forEach(function (it) {
+        map[key].items.push({
+          name: it.name,
+          price: it.price,
+          priceRaw: it.priceRaw,
+          taxCat: it.taxCat,
+          optionIndex: it.optionIndex,
+          optionValue: it.optionValue,
+          level: level,
+          groupLabel: map[key].label
+        });
+      });
+    });
+    var known = [];
+    var unknown = [];
+    var tail = [];
+    PREFERRED.forEach(function (p) {
+      if (!map[p.key] || LAST[p.key]) return;
+      known.push(map[p.key]);
+    });
+    order.forEach(function (key) {
+      if (LAST[key]) return;
+      if (preferredLabel(key)) return;
+      unknown.push(map[key]);
+    });
+    if (map['nieng rang']) tail.push(map['nieng rang']);
+    if (map.implant) tail.push(map.implant);
+    return known.concat(unknown, tail);
+  }
+  window.hmBuildServiceGroups = buildGroups;
+
+  function optionForItem(select, item) {
+    if (!select || !item) return null;
+    if (item.optionIndex != null && select.options[item.optionIndex] && select.options[item.optionIndex].value === item.optionValue) {
+      return select.options[item.optionIndex];
+    }
+    if (item.optionValue) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === item.optionValue) return select.options[i];
+      }
+    }
+    return null;
+  }
+  function failAdd(reason) {
+    var host = document.querySelector('.hm38-today') || document.getElementById('m_service_select');
+    fallback(host && host.classList && host.classList.contains('hm38-today') ? host : document.querySelector('.hm38-today'));
+    if (typeof window.showToast === 'function') window.showToast('Không thêm được dịch vụ từ nhóm. Hãy chọn lại bằng danh sách cũ.', 'error', 6000);
+    console.warn('[HM-88] add failed', reason || '');
+  }
+
+  function closeSheet() {
+    var sheet = document.getElementById('hm-svc-sheet');
+    if (sheet) sheet.hidden = true;
+    sheetState.open = false;
+    sheetState.groupKey = '';
+  }
+
+  function openTeethForLast(beforeCount) {
+    if (typeof tempSelectedServices === 'undefined' || !tempSelectedServices.length) return;
+    if (tempSelectedServices.length <= beforeCount) return;
+    var added = tempSelectedServices[tempSelectedServices.length - 1];
+    if (!added || !added.id || typeof window.openTeethSelector !== 'function') return;
+    var just = document.getElementById('hm-svc-just');
+    if (!just) {
+      just = document.createElement('div');
+      just.id = 'hm-svc-just';
+      just.className = 'hm-svc-just';
+      var teeth = document.getElementById('modal-teeth');
+      var title = teeth && teeth.querySelector('h3');
+      if (title && title.parentElement) title.insertAdjacentElement('afterend', just);
+    }
+    if (just) {
+      just.innerHTML = '<small>Dịch vụ vừa chọn</small><b><span>' + esc(displayServiceLabel(added)) + '</span><em>' + esc(money(added.unitPrice)) + '</em></b>';
+    }
+    window.openTeethSelector(added.id, added.tooth || '');
+    resetTeethScroll();
+  }
+  function resetTeethScroll() {
+    var modal = document.getElementById('modal-teeth');
+    if (!modal) return;
+    modal.scrollTop = 0;
+    var scroller = modal.querySelector('.overflow-y-auto');
+    if (scroller) scroller.scrollTop = 0;
+    var panel = modal.querySelector(':scope > div:last-child');
+    if (panel) panel.scrollTop = 0;
+  }
+
+  function addService(item) {
+    try {
+      var select = document.getElementById('m_service_select');
+      if (!select || typeof window.handleMultiServiceAdd !== 'function') throw new Error('missing select');
+      var option = optionForItem(select, item);
+      if (!option) throw new Error('option not found');
+      var before = (typeof tempSelectedServices !== 'undefined' && tempSelectedServices) ? tempSelectedServices.length : 0;
+      select.selectedIndex = option.index;
+      if (select.value !== option.value) throw new Error('option not selected');
+      window.handleMultiServiceAdd(select);
+      if (!tempSelectedServices || tempSelectedServices.length <= before) throw new Error('row not added');
+      var added = tempSelectedServices[tempSelectedServices.length - 1];
+      var cut = String(option.value).indexOf('|');
+      var exactName = cut >= 0 ? option.value.slice(0, cut) : option.value;
+      var exactPrice = cut >= 0 ? (Number(String(option.value).slice(cut + 1)) || 0) : 0;
+      if (!added || added.name !== exactName || Number(added.unitPrice) !== exactPrice) throw new Error('row mismatch');
+      closeSheet();
+      var search = document.getElementById('hm-svc-q');
+      if (search && search.value) {
+        search.value = '';
+        renderPicker();
+      }
+      openTeethForLast(before);
+    } catch (err) {
+      failAdd(err && err.message);
+    }
+  }
+
+  function iconSvg(key) {
+    var tooth = '<path d="M12 3.2c-2.4 0-4.2 1.7-4.5 3.9C6 7.6 4.8 9.2 4.8 11.2c0 2.1 1.1 3.3 1.7 4.5.4.8.6 1.7.6 2.7v.8c0 1.2 1 2.2 2.2 2.2h5.4c1.2 0 2.2-1 2.2-2.2v-.8c0-1 .2-1.9.6-2.7.6-1.2 1.7-2.4 1.7-4.5 0-2-1.2-3.6-2.7-4.1C16.2 4.9 14.4 3.2 12 3.2z"/>';
+    var paths = {
+      'rang tre em': tooth + '<circle cx="17.5" cy="6.2" r="2.2"/><path d="M15.2 10.2c1.6.2 2.8 1.2 3.3 2.6"/>',
+      'trong rang su': '<path d="M3.5 10.5L12 5l8.5 5.5L12 16 3.5 10.5z"/><path d="M7.2 12.6V16c0 1.6 2.1 2.8 4.8 2.8s4.8-1.2 4.8-2.8v-3.4"/>',
+      'kham va tu van': '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M19.5 19.5l-4-4"/><path d="M8.2 10.5h4.6M10.5 8.2v4.6"/>',
+      'dieu tri tuy': tooth + '<path d="M12 8.2v7.2"/><path d="M10.2 10.2h3.6"/>',
+      'tram rang': tooth + '<circle cx="12" cy="11.2" r="1.7" fill="currentColor" stroke="none"/>',
+      'cao voi rang': '<path d="M8 20V11.5c0-1.4 1.1-2.5 2.5-2.5h3c1.4 0 2.5 1.1 2.5 2.5V20"/><path d="M8 14h8"/><path d="M9.2 6.2v3.2M12 5.4v4M14.8 6.2v3.2"/>',
+      'nho rang': '<path d="M8.2 4.2h7.6l-1 6.2H9.2L8.2 4.2z"/><path d="M9.4 10.4L7.6 20h8.8l-1.8-9.6"/><path d="M10.2 14.2h3.6"/>',
+      'rang gia thao lap': '<path d="M4.5 15.5c1.2-5.2 4-8.2 7.5-8.2s6.3 3 7.5 8.2"/><path d="M4 16.5h16v2.2H4z"/><path d="M8 12.2v2.2M12 11.4v3M16 12.2v2.2"/>',
+      'dinh da len rang': '<path d="M12 3.5l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 14.4 7.8 16.5l.8-4.7L5.2 8.5l4.7-.7L12 3.5z"/>',
+      'gan rang su': tooth + '<path d="M7.5 19.2h9"/><path d="M8.2 8.8h7.6"/>',
+      'chup phim xray': '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5V3.5h8V5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 8.8v6.4M8.8 12h6.4"/>',
+      'ham khung thao lap': '<path d="M5 9.5c0 6 3 9.5 7 9.5s7-3.5 7-9.5"/><path d="M5 9.5h14"/><path d="M8.2 9.5v3.2M12 9.5v3.6M15.8 9.5v3.2"/>',
+      'tay trang rang': tooth + '<path d="M17.2 3.8l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z"/>',
+      'inlay su': '<path d="M7 5.5h10v13H7z"/><path d="M7 10.5h10M12 5.5v13"/>',
+      'cat chop': '<circle cx="6.5" cy="6.5" r="2.3"/><circle cx="6.5" cy="17.5" r="2.3"/><path d="M8.6 8.2L19 18.2M8.6 15.8L19 5.8"/>',
+      'cuoi ho loi': '<circle cx="12" cy="12" r="8"/><path d="M8 13.2c1.1 1.8 2.4 2.7 4 2.7s2.9-.9 4-2.7"/><path d="M9 9.6h.01M15 9.6h.01"/><path d="M7.5 16.8c1.4 1 2.9 1.5 4.5 1.5s3.1-.5 4.5-1.5"/>',
+      'ghep xuong': '<path d="M7.2 6.2c-1.5 0-2.6 1.2-2.6 2.6 0 1 .5 1.8 1.3 2.3L9.2 13l-3.3 1.9c-.8.5-1.3 1.3-1.3 2.3 0 1.4 1.1 2.6 2.6 2.6 1.1 0 2-.6 2.4-1.6L12 15.4l2.4 2.8c.4 1 1.3 1.6 2.4 1.6 1.5 0 2.6-1.2 2.6-2.6 0-1-.5-1.8-1.3-2.3L14.8 13l3.3-1.9c.8-.5 1.3-1.3 1.3-2.3 0-1.4-1.1-2.6-2.6-2.6-1.1 0-2 .6-2.4 1.6L12 10.6 9.6 7.8C9.2 6.8 8.3 6.2 7.2 6.2z"/>',
+      'nang xoang': '<path d="M4 17c2.4-1.2 4.2-3.4 8-3.4s5.6 2.2 8 3.4"/><path d="M12 13.2V6.2"/><path d="M8.8 8.6L12 5.4l3.2 3.2"/>',
+      'nieng rang': '<path d="M3.5 12h17"/><rect x="5.2" y="8.2" width="3.2" height="7.6" rx=".6"/><rect x="10.4" y="8.2" width="3.2" height="7.6" rx=".6"/><rect x="15.6" y="8.2" width="3.2" height="7.6" rx=".6"/>',
+      implant: '<path d="M9.2 3.8h5.6v3.2H9.2z"/><path d="M10 7h4l-.6 3.2h-2.8L10 7z"/><path d="M10.2 10.2h3.6v8.2l-1.8 2-1.8-2v-8.2z"/><path d="M10.4 13h3.2M10.4 15.4h3.2"/>'
+    };
+    var body = paths[key] || '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6"/>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
+  function ensureSheet() {
+    var sheet = document.getElementById('hm-svc-sheet');
+    if (sheet) return sheet;
+    sheet = document.createElement('div');
+    sheet.id = 'hm-svc-sheet';
+    sheet.className = 'hm-svc-sheet';
+    sheet.hidden = true;
+    sheet.innerHTML = '<div class="hm-svc-card" role="dialog" aria-modal="true" aria-labelledby="hm-svc-sheet-title"><header><button type="button" class="hm-svc-sheet-back" aria-label="Quay lại">‹</button><span class="hm-svc-ico" id="hm-svc-sheet-ico"></span><div><b id="hm-svc-sheet-title"></b><small>Chạm dịch vụ để thêm, rồi chọn vị trí răng</small></div><button type="button" class="hm-svc-sheet-x" aria-label="Đóng">×</button></header><div class="hm-svc-children"></div><p class="hm-svc-note">Sau khi chọn, sơ đồ “Chọn vị trí răng điều trị” sẽ mở ra như hiện nay.</p><button type="button" class="hm-svc-back">Quay lại các nhóm</button></div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) closeSheet();
+    });
+    sheet.querySelector('.hm-svc-sheet-back').onclick = closeSheet;
+    sheet.querySelector('.hm-svc-sheet-x').onclick = closeSheet;
+    sheet.querySelector('.hm-svc-back').onclick = closeSheet;
+    return sheet;
+  }
+
+  var GROUP_TONE = {
+    'rang tre em': ['#0f6e6a', '#e7f6f4', '#8ec9c4'],
+    'trong rang su': ['#1e3a8a', '#eef2ff', '#b7c4ee'],
+    'kham va tu van': ['#1d4ed8', '#eaf1ff', '#b7ccf5'],
+    'dieu tri tuy': ['#4338ca', '#f1efff', '#c7c2f0'],
+    'tram rang': ['#0e7490', '#e7f7fb', '#9ad0de'],
+    'cao voi rang': ['#1e40af', '#eef3ff', '#b7c6ee'],
+    'nho rang': ['#9f1239', '#fff1f4', '#efb8c6'],
+    'rang gia thao lap': ['#6d28d9', '#f6f0ff', '#d4c2f3'],
+    'dinh da len rang': ['#a16207', '#fff8e8', '#e6cf8a'],
+    'gan rang su': ['#1e3a6e', '#eef3fb', '#b7c6de'],
+    'chup phim xray': ['#0f766e', '#e8f7f5', '#9ad4ce'],
+    'ham khung thao lap': ['#334155', '#f3f5f8', '#c5ced8'],
+    'tay trang rang': ['#0369a1', '#eaf6fd', '#a9d4ee'],
+    'inlay su': ['#5b21b6', '#f5f0ff', '#d0c0f0'],
+    'cat chop': ['#b45309', '#fff6eb', '#efd0a4'],
+    'cuoi ho loi': ['#9d174d', '#fff1f6', '#efbdd0'],
+    'ghep xuong': ['#3f6212', '#f3f8ea', '#c5d9a4'],
+    'nang xoang': ['#0f5f78', '#eaf6f8', '#a9d3dc'],
+    'nieng rang': ['#1e3a8a', '#eef2ff', '#c4b27a'],
+    implant: ['#8a6a12', '#fff8e6', '#e0c56a']
+  };
+  var LEVEL_TONE = [
+    ['#157a3a', '#eaf8ef', '#9fd4b0'],
+    ['#a16207', '#fff8e8', '#e6cf8a'],
+    ['#c2410c', '#fff4ec', '#f0c2a4'],
+    ['#9f1239', '#fff1f4', '#efb8c6']
+  ];
+  var CAT_TONE = [
+    ['#1e3a8a', '#eef2ff', '#b7c4ee'],
+    ['#0f766e', '#e7f6f4', '#8ec9c4'],
+    ['#9f1239', '#fff1f4', '#efb8c6'],
+    ['#a16207', '#fff8e8', '#e6cf8a'],
+    ['#6d28d9', '#f6f0ff', '#d4c2f3'],
+    ['#0369a1', '#eaf6fd', '#a9d4ee'],
+    ['#3f6212', '#f3f8ea', '#c5d9a4'],
+    ['#9d174d', '#fff1f6', '#efbdd0']
+  ];
+  function groupTone(key) {
+    return GROUP_TONE[key] || ['#1e3a6e', '#f4f7fc', '#c5d0e4'];
+  }
+  function toneStyle(tone) {
+    return '--tile:' + tone[0] + ';--tint:' + tone[1] + ';--line:' + tone[2];
+  }
+  function levelOf(item) {
+    if (item && item.level) {
+      var fromLevel = String(item.level).match(/([1-9])/);
+      if (fromLevel) return Number(fromLevel[1]);
+    }
+    var raw = String(item && item.name || '');
+    if (/\d+[.,]\d+/.test(raw)) return 0;
+    var text = fold(raw);
+    var keyed = text.match(/(?:cap do|cap|xoang|ong tuy|ong|chan|muc)\s*([1-9])\b/) || text.match(/\b([1-9])\s*(?:ong|chan|xoang|cap)\b/);
+    return keyed ? Number(keyed[1]) : 0;
+  }
+  function badgeOf(item, level) {
+    if (level) return String(level);
+    var words = cleanName(item && item.name).split(' ').filter(Boolean);
+    var token = words.length ? words[words.length - 1] : '?';
+    return token.slice(0, 2).toLocaleUpperCase('vi');
+  }
+  function childTone(item, index) {
+    var level = levelOf(item);
+    if (level) return { level: level, tone: LEVEL_TONE[Math.min(level, LEVEL_TONE.length) - 1], badge: String(level) };
+    return { level: 0, tone: CAT_TONE[index % CAT_TONE.length], badge: badgeOf(item, 0) };
+  }
+  function childRowHtml(group, item, index, kind) {
+    var look = childTone(item, index);
+    var tone = kind === 'hit' ? groupTone(group.key) : look.tone;
+    var cls = kind === 'hit' ? 'hm-svc-hit' : 'hm-svc-child';
+    var plus = kind === 'hit' ? '' : '<i class="hm-svc-plus" aria-hidden="true">+</i>';
+    return '<button type="button" class="' + cls + '" data-idx="' + index + '" data-key="' + esc(group.key) + '" style="' + toneStyle(tone) + '"><i class="hm-svc-badge" aria-hidden="true">' + esc(look.badge) + '</i><span><b>' + esc(childTitle(group, item)) + '</b><small>' + esc(group.label) + '</small></span><em>' + esc(priceText(item)) + '</em>' + plus + '</button>';
+  }
+
+  function openGroup(group) {
+    if (!group) return;
+    if (group.items.length === 1) {
+      addService(group.items[0]);
+      return;
+    }
+    var sheet = ensureSheet();
+    sheetState.open = true;
+    sheetState.groupKey = group.key;
+    var card = sheet.querySelector('.hm-svc-card');
+    var tone = groupTone(group.key);
+    card.setAttribute('data-key', group.key);
+    card.style.cssText = toneStyle(tone);
+    var ico = sheet.querySelector('#hm-svc-sheet-ico');
+    if (ico) ico.innerHTML = iconSvg(group.key);
+    sheet.querySelector('#hm-svc-sheet-title').textContent = group.label;
+    var box = sheet.querySelector('.hm-svc-children');
+    box.innerHTML = group.items.map(function (item, idx) {
+      return childRowHtml(group, item, idx, 'child');
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.hm-svc-child'), function (btn) {
+      btn.onclick = function () { addService(group.items[Number(btn.getAttribute('data-idx'))]); };
+    });
+    sheet.hidden = false;
+  }
+
+  function renderResults(host, groups, query) {
+    var q = fold(query);
+    var hits = [];
+    groups.forEach(function (g) {
+      g.items.forEach(function (item) {
+        var hay = fold(childTitle(g, item) + ' ' + item.name + ' ' + g.label + ' ' + g.raw);
+        if (!q || hay.indexOf(q) >= 0) hits.push({ group: g, item: item });
+      });
+    });
+    if (!hits.length) {
+      host.innerHTML = '<p class="hm-svc-empty">Không tìm thấy dịch vụ phù hợp.</p>';
+      return;
+    }
+    host.innerHTML = hits.map(function (hit, idx) {
+      return childRowHtml(hit.group, hit.item, idx, 'hit');
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('.hm-svc-hit'), function (btn) {
+      btn.onclick = function () {
+        var hit = hits[Number(btn.getAttribute('data-idx'))];
+        addService(hit.item);
+      };
+    });
+  }
+
+  function renderPicker() {
+    var picker = document.getElementById('hm-svc-picker');
+    if (!picker) return;
+    var groups = buildGroups();
+    var search = document.getElementById('hm-svc-q');
+    var query = search ? search.value : '';
+    var grid = picker.querySelector('.hm-svc-grid');
+    var results = picker.querySelector('.hm-svc-results');
+    if (query && fold(query)) {
+      grid.hidden = true;
+      results.hidden = false;
+      renderResults(results, groups, query);
+      syncPickerChrome();
+      return;
+    }
+    results.hidden = true;
+    grid.hidden = false;
+    grid.innerHTML = groups.map(function (g) {
+      var plus = g.items.length === 1;
+      return '<button type="button" class="hm-svc-group" data-key="' + esc(g.key) + '"><span class="hm-svc-ico">' + iconSvg(g.key) + '</span><b>' + esc(g.label) + '</b><small>' + esc(subtitle(g)) + '</small><span class="hm-svc-go" aria-hidden="true">' + (plus ? '+' : '›') + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(grid.querySelectorAll('.hm-svc-group'), function (btn) {
+      btn.onclick = function () {
+        var key = btn.getAttribute('data-key');
+        var group = groups.filter(function (g) { return g.key === key; })[0];
+        openGroup(group);
+      };
+    });
+    syncPickerChrome();
+  }
+  function syncPickerChrome() {
+    var picker = document.getElementById('hm-svc-picker');
+    if (!picker) return;
+    var count = (typeof tempSelectedServices !== 'undefined' && tempSelectedServices) ? tempSelectedServices.length : 0;
+    picker.classList.toggle('has-picks', count > 0);
+    var head = picker.querySelector('.hm-svc-picked-h');
+    var hint = picker.querySelector('.hm-svc-hint');
+    var picked = head && head.querySelector('b');
+    if (picked) picked.textContent = 'Đã chọn · ' + count;
+    if (head) head.hidden = count === 0;
+    if (hint) hint.hidden = count > 0;
+    var list = document.getElementById('m_service_items');
+    if (list && list.parentElement !== picker) picker.appendChild(list);
+  }
+
+  function decorateRows() {
+    var list = document.getElementById('m_service_items');
+    if (!list || typeof tempSelectedServices === 'undefined') return;
+    var rows = list.querySelectorAll('.hm38-svc-row');
+    tempSelectedServices.forEach(function (svc, i) {
+      var row = rows[i];
+      if (!row || !svc) return;
+      var toothInput = row.querySelector('input[onclick*="openTeethSelector"]');
+      if (!toothInput) return;
+      var fields = row.querySelector('.hm38-svc-row-fields') || toothInput.parentElement;
+      var bar = row.querySelector('.hm-svc-toothbar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'hm-svc-toothbar';
+        fields.parentElement.insertBefore(bar, fields);
+      }
+      toothInput.classList.add('hm-svc-tooth-src');
+      toothInput.setAttribute('aria-label', 'Chọn vị trí răng');
+      var chip = bar.querySelector('.hm-svc-tooth');
+      if (!chip) {
+        chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'hm-svc-tooth';
+        bar.appendChild(chip);
+      }
+      var change = bar.querySelector('.hm-svc-change');
+      if (!change) {
+        change = document.createElement('button');
+        change.type = 'button';
+        change.className = 'hm-svc-change';
+        bar.appendChild(change);
+      }
+      var nameEl = row.querySelector('.hm38-svc-name');
+      if (nameEl) nameEl.textContent = displayServiceLabel(svc);
+      var teeth = String(svc.tooth || '').trim();
+      chip.hidden = !teeth;
+      chip.classList.toggle('is-empty', !teeth);
+      chip.textContent = teeth ? ('Răng ' + teeth) : '';
+      change.textContent = teeth ? 'Đổi răng' : 'Chọn răng';
+      var open = function () { window.openTeethSelector(svc.id, svc.tooth || ''); };
+      chip.onclick = open;
+      change.onclick = open;
+    });
+    syncPickerChrome();
+  }
+
+  function fallback(host) {
+    if (!host) return;
+    host.classList.remove('hm-svc-ready');
+    var picker = document.getElementById('hm-svc-picker');
+    var list = document.getElementById('m_service_items');
+    if (picker && list && picker.contains(list)) picker.parentElement.appendChild(list);
+    if (picker) picker.remove();
+    closeSheet();
+  }
+
+  function initPicker() {
+    var select = document.getElementById('m_service_select');
+    var host = document.querySelector('.hm38-today') || (select && select.parentElement);
+    if (!select || !host) return;
+    try {
+      var groups = buildGroups();
+      var optionCount = 0;
+      for (var i = 0; i < select.options.length; i++) if (select.options[i].value) optionCount++;
+      if (!groups.length || !optionCount) {
+        fallback(host);
+        return;
+      }
+      host.classList.add('hm-svc-ready');
+      var picker = document.getElementById('hm-svc-picker');
+      if (!picker) {
+        picker = document.createElement('div');
+        picker.id = 'hm-svc-picker';
+        picker.className = 'hm-svc-picker';
+        picker.innerHTML = '<div class="hm-svc-toolbar"><h3>Dịch vụ hôm nay</h3><label class="hm-svc-search"><span aria-hidden="true">⌕</span><input id="hm-svc-q" type="search" placeholder="Tìm nhanh" autocomplete="off"></label></div><div class="hm-svc-picked-h" hidden><b>Đã chọn · 0</b><span>Chạm ô răng để đổi vị trí</span></div><div class="hm-svc-grid"></div><div class="hm-svc-results" hidden></div><p class="hm-svc-hint">Chạm một nhóm để mở dịch vụ con, rồi chọn vị trí răng.</p>';
+        var body = host.querySelector('.hm59-svc-body') || host;
+        var list = document.getElementById('m_service_items');
+        if (list && list.parentElement === body) body.insertBefore(picker, list);
+        else body.appendChild(picker);
+        if (list) picker.appendChild(list);
+        var input = picker.querySelector('#hm-svc-q');
+        input.addEventListener('input', function () { renderPicker(); });
+      }
+      renderPicker();
+      decorateRows();
+      ensureSheet();
+    } catch (err) {
+      console.warn('[HM-88] service picker', err);
+      fallback(host);
+    }
+  }
+  window.hmInitServicePicker = initPicker;
+
+  var prevOpen = window.openMedicalModal;
+  if (typeof prevOpen === 'function') {
+    window.openMedicalModal = function () {
+      var result = prevOpen.apply(this, arguments);
+      try { initPicker(); } catch (e) { console.warn('[HM-88] open', e); }
+      return result;
+    };
+  }
+  var prevRender = window.renderServiceItems;
+  if (typeof prevRender === 'function') {
+    window.renderServiceItems = function () {
+      var result = prevRender.apply(this, arguments);
+      try { if (document.getElementById('hm-svc-picker')) decorateRows(); } catch (e) { console.warn('[HM-88] rows', e); }
+      return result;
+    };
+  }
+  var prevCloseTeeth = window.closeTeethModal;
+  if (typeof prevCloseTeeth === 'function') {
+    window.closeTeethModal = function () {
+      var just = document.getElementById('hm-svc-just');
+      if (just) just.remove();
+      return prevCloseTeeth.apply(this, arguments);
+    };
   }
 })();
 
