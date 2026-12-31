@@ -1,8 +1,16 @@
 # Hoàn Mỹ CRM · HoanMySoft
 
-Phần mềm quản lý phòng khám nha khoa, viết lại thành ứng dụng web hiện đại từ cấu trúc theme gốc `theme-hoanmysoft-sanitized.xml` (file gốc được giữ nguyên trong repo).
+Phần mềm quản lý phòng khám nha khoa, viết lại thành ứng dụng web hiện đại từ cấu trúc theme gốc `theme-hoanmysoft-sanitized.xml`. Theme Blogger đã làm sạch vẫn nằm trong repo để lưu trữ và đối chiếu.
 
 Giao diện tiếng Việt, chạy như ứng dụng điện thoại (thanh điều hướng dưới, bottom sheet) và không gian làm việc một màn hình trên máy tính (thanh trái + danh sách + panel chi tiết bên phải).
+
+## Theme gốc trong repo
+
+- Theme live Blogger phiên bản `20261229v15` lấy từ https://www.hoanmysoft.com ngày 29/12/2026.
+- File gốc (chưa làm sạch): 1.953.251 byte, SHA256 `e3636b5c6083f6182db4c726b0919bc12833da2e1307dce2a4067498d4658a92`.
+- `theme-hoanmysoft-sanitized.xml` — theme đã làm sạch (1.953.235 byte, SHA256 `22b1819bc3e4092b41d3dc3f0cac727c8e8acecc5fe5b04075ac97ec32cb32d7`), XML parse được.
+- 1 khóa Firebase Web API key trong theme đã thay bằng `__REPLACE_WITH_SECRET__`.
+- Theme live gọi Cloud Functions (`clinicLogin` và các hàm liên quan). Repo này không chứa mã Functions hay Firestore Rules của site live.
 
 ## Phân hệ giữ từ HoanMySoft
 
@@ -61,13 +69,22 @@ Báo cáo 10 vòng: `docs/TEST-REPORT-10-ROUNDS.md`.
 5. Bản xem trước này **cố ý không ghi** lên Firebase. Adapter `js/firebase-adapter.js` từ chối project vận hành và giữ chế độ demo nếu chưa cấu hình.
 6. Không commit `.env`, khóa, token, hay dữ liệu bệnh nhân thật.
 
+## Khôi phục theme Blogger
+
+1. Lấy `theme-hoanmysoft-sanitized.xml`, thay `__REPLACE_WITH_SECRET__` bằng Firebase Web API key của môi trường đích.
+2. Bảo đảm project Firebase đích đã triển khai Cloud Functions và Firestore Security Rules tương ứng với site live.
+3. Sao lưu theme hiện tại trên Blogger trước khi thay.
+4. Dán theme vào Blogger, rồi kiểm tra trang chủ, đăng nhập, bệnh án, lịch hẹn, labo và phân quyền trên dữ liệu thử.
+
 ## Cấu trúc
 
 - `index.html`, `css/app.css`, `js/` — ứng dụng
 - `server.js` — máy chủ tĩnh kèm CSP và security headers
-- `theme-hoanmysoft-sanitized.xml` — theme Blogger gốc đã làm sạch
+- `theme-hoanmysoft-sanitized.xml` — theme Blogger đã làm sạch
 - `tests/` — unit, bảo mật, Playwright E2E
 
 ## Cảnh báo
 
-Repo này có thể chứa mã quản lý dữ liệu khám chữa bệnh. Không đưa dữ liệu bệnh nhân thật lên GitHub công khai. Không triển khai bản demo lên site Blogger đang chạy.
+- Không commit khóa thật, mật khẩu, token hay file `.env`.
+- Repo này có thể chứa mã quản lý dữ liệu khám chữa bệnh. Không đưa dữ liệu bệnh nhân thật lên GitHub công khai.
+- Không triển khai bản demo lên site Blogger đang chạy.
