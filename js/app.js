@@ -4,6 +4,7 @@ import { initStore, resetDemo, scoped, getClinic, saveRecord, collectPayment, de
 import { loginClinic, loginSaas, getSession, clearSession, canViewFinance, canManageClinic, visibleBranches } from './auth.js';
 import { getDataMode } from './firebase-adapter.js';
 import { APP_META } from './config.js';
+import { localIsoDate, addLocalDays } from './dates.js';
 
 const FDI_UPPER = ['18', '17', '16', '15', '14', '13', '12', '11', '21', '22', '23', '24', '25', '26', '27', '28'];
 const FDI_LOWER = ['48', '47', '46', '45', '44', '43', '42', '41', '31', '32', '33', '34', '35', '36', '37', '38'];
@@ -44,10 +45,8 @@ function toast(msg, type = 'ok') {
   toast._t = setTimeout(() => { el.hidden = true; }, 2800);
 }
 
-function todayIso() { return new Date().toISOString().slice(0, 10); }
-function addDaysIso(n) {
-  const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10);
-}
+function todayIso() { return localIsoDate(); }
+function addDaysIso(n) { return addLocalDays(n); }
 
 function records() {
   return scoped('medicalRecords', ui.branch);
@@ -421,11 +420,7 @@ function renderDetail() {
   if (ui.selectedKind === 'inventory') {
     const i = scoped('inventory', ui.branch).find((x) => x.id === ui.selectedId);
     if (!i) return html`<div class="empty">Chọn vật tư.</div>`;
-    return html`<div class="detail-panel"><h2>${i.name}</h2><p>${i.qty} ${i.unit}</p>
-      <div class="actions">
-        <button class="btn btn-ghost" data-stock="${i.id}" data-delta="-1" type="button">Xuất 1</button>
-        <button class="btn btn-gold" data-stock="${i.id}" data-delta="1" type="button">Nhập 1</button>
-      </div></div>`;
+    return inventoryDetail(i);
   }
   if (ui.selectedKind === 'labo') {
     const o = scoped('labo', ui.branch).find((x) => x.id === ui.selectedId);
@@ -436,6 +431,14 @@ function renderDetail() {
       <p>Hẹn lắp ${o.dueAt} · ${o.status}</p></div>`;
   }
   return html`<div class="empty">Chọn một dòng để xem chi tiết.</div>`;
+}
+
+function inventoryDetail(i) {
+  return html`<div class="detail-panel"><h2 class="desktop-only">${i.name}</h2><p>${i.qty} ${i.unit} · ${i.branch}</p>
+    <div class="actions">
+      <button class="btn btn-ghost" data-stock="${i.id}" data-delta="-1" type="button">Xuất 1</button>
+      <button class="btn btn-gold" data-stock="${i.id}" data-delta="1" type="button">Nhập 1</button>
+    </div></div>`;
 }
 
 function recordDetail(r) {
@@ -479,6 +482,7 @@ function recordForm(existing, follow = false) {
       </div>
       <div class="field"><label>Địa chỉ</label><input name="address" value="${existing?.address || ''}" /></div>
       <div class="field"><label>Bác sĩ</label><input name="doctorName" value="${existing?.doctorName || ''}" /></div>
+      ${!follow && existing?.services?.length > 1 ? raw(html`<div class="card"><b>Dịch vụ hiện có</b>${existing.services.map((item) => raw(html`<div class="money-row"><span>${item.name} · R${item.tooth || '—'}</span><span>SL ${item.quantity}</span></div>`))}<p class="muted">Sửa dòng đầu tiên bên dưới. Các dịch vụ còn lại được giữ nguyên.</p></div>`) : ''}
       <div class="field"><label>Dịch vụ</label><input name="svcName" value="${follow ? '' : s.name}" placeholder="Tên dịch vụ" /></div>
       <div class="two">
         <div class="field"><label>Răng (FDI)</label><input name="tooth" value="${follow ? '' : (s.tooth || '')}" /></div>
@@ -546,6 +550,10 @@ document.addEventListener('click', async (ev) => {
       if (window.matchMedia('(max-width: 959px)').matches && ui.selectedKind === 'record') {
         const r = selectedRecord();
         if (r) openSheet(r.name, recordDetail(r));
+      }
+      if (window.matchMedia('(max-width: 959px)').matches && ui.selectedKind === 'inventory') {
+        const item = scoped('inventory', ui.branch).find((x) => x.id === ui.selectedId);
+        if (item) openSheet(item.name, inventoryDetail(item));
       }
       return;
     }
@@ -676,9 +684,14 @@ document.addEventListener('submit', async (ev) => {
       const price = parseMoney(form.price.value);
       const discount = parseMoney(form.discount.value);
       const paid = parseMoney(form.paid.value);
+      const editedFirst = { name: form.svcName.value, tooth: form.tooth.value, quantity: qty, unitPrice: price || 0 };
       const services = follow
         ? [{ name: form.svcName.value || 'Tái khám', tooth: form.tooth.value, quantity: qty, unitPrice: price || 0 }]
-        : [{ name: form.svcName.value, tooth: form.tooth.value, quantity: qty, unitPrice: price || 0 }];
+        : existing?.services?.length
+          ? existing.services.map((item, index) => (index === 0 ? { ...item, ...editedFirst } : item))
+          : [editedFirst];
+      const clinic = getClinic();
+      const branch = ui.branch && ui.branch !== 'ALL' ? ui.branch : (clinic?.branches?.[0]?.name || '');
       const payload = {
         id: existing?.id,
         name: form.name.value,
@@ -686,7 +699,8 @@ document.addEventListener('submit', async (ev) => {
         yob: form.yob.value,
         address: form.address.value,
         doctorName: form.doctorName.value,
-        services: follow ? services : services,
+        branch,
+        services,
         discount: follow ? existing.discount : discount,
         paidAmount: follow ? existing.paidAmount + (paid || 0) : paid,
         paidDelta: follow ? paid : 0,

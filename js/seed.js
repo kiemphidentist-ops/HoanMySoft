@@ -1,8 +1,7 @@
+import { addLocalDays } from './dates.js';
+
 function isoDate(offsetDays = 0) {
-  const d = new Date();
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().slice(0, 10);
+  return addLocalDays(offsetDays);
 }
 
 function vnStamp(offsetDays = 0, time = '09:00') {

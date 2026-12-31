@@ -2,6 +2,7 @@ import { buildSeed } from './seed.js';
 import { cloneSafe, randomId, isSafeId } from './security.js';
 import { getSession, assertBranchAccess, canDeleteRecords, canManageClinic, canViewFinance } from './auth.js';
 import { validateBillInputs, assertMoney, calcBill } from './money.js';
+import { localIsoDate } from './dates.js';
 
 const STORAGE_KEY = 'hm_demo_store_v2';
 
@@ -112,7 +113,8 @@ export function saveRecord(payload, { expectedVersion } = {}) {
   if (!name) throw new Error('Vui lòng nhập họ tên khách hàng.');
   if (!/^\+?\d{9,12}$/.test(phone)) throw new Error('Số điện thoại chỉ gồm 9–12 chữ số.');
 
-  const branch = session.role === 'admin' ? (payload.branch || clinic.branches[0].name) : session.branch;
+  const selectedBranch = payload.branch && payload.branch !== 'ALL' ? payload.branch : clinic.branches[0].name;
+  const branch = session.role === 'admin' ? selectedBranch : session.branch;
   assertBranchAccess(session, branch);
   if (!(clinic.branches || []).some((b) => b.name === branch)) throw new Error('Chi nhánh không thuộc phòng khám.');
 
@@ -159,7 +161,20 @@ export function saveRecord(payload, { expectedVersion } = {}) {
     });
     if (payload.paidDelta) {
       const delta = assertMoney(payload.paidDelta, { allowNegative: true, label: 'Điều chỉnh thu' });
-      current.paymentHistory = [...(current.paymentHistory || []), { date: nowStamp(), amount: delta, method: payload.method || 'Tiền mặt', note: 'Điều chỉnh' }];
+      current.paymentHistory = [...(current.paymentHistory || []), { date: nowStamp(), amount: delta, method: payload.method || 'Tiền mặt', note: payload.followUp ? 'Khám tiếp' : 'Điều chỉnh' }];
+      if (delta > 0) {
+        state.receipts.push({
+          id: randomId('rc'),
+          clinicId: current.clinicId,
+          branch: current.branch,
+          recordId: current.id,
+          patientName: current.name,
+          amount: delta,
+          method: payload.method || 'Tiền mặt',
+          date: nowStamp(),
+          note: payload.followUp ? 'Phiếu thu khám tiếp' : 'Phiếu thu điều chỉnh'
+        });
+      }
     }
     bump(current);
     persist();
@@ -303,7 +318,7 @@ export function saveExpense(payload) {
     id: payload.id || randomId('ex'),
     clinicId: session.clinicId,
     branch: branch === 'ALL' ? clinicOf(session).branches[0].name : branch,
-    date: payload.date || new Date().toISOString().slice(0, 10),
+    date: payload.date || localIsoDate(),
     category: String(payload.category || 'Khác').slice(0, 80),
     note: String(payload.note || '').slice(0, 300),
     amount,
@@ -387,7 +402,7 @@ export function saveLaboOrder(payload) {
     qty,
     unitPrice,
     amount,
-    sentAt: payload.sentAt || new Date().toISOString().slice(0, 10),
+    sentAt: payload.sentAt || localIsoDate(),
     dueAt: payload.dueAt || '',
     status: payload.status || 'Đang làm',
     paidWorkshop: Boolean(payload.paidWorkshop),
@@ -436,7 +451,7 @@ export function punchAttendance({ staffId, kind }) {
   const staff = findMutable('staff', staffId);
   if (staff.clinicId !== session.clinicId) throw new Error('Nhân sự ngoài phòng khám.');
   if (session.role !== 'admin' && staff.branch !== session.branch) throw new Error('Ngoài chi nhánh.');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localIsoDate();
   let row = state.attendance.find((a) => a.staffId === staffId && a.date === today);
   const hhmm = new Date().toTimeString().slice(0, 5);
   if (!row) {

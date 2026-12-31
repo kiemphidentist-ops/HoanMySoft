@@ -75,6 +75,14 @@ Sau sửa: bottom nav hiện, nút ≥ 44px, không tràn ngang, mở hồ sơ b
 - Chọn bệnh nhân hiện bệnh án, công nợ và nút Thu tiền / Khám tiếp bên phải.
 - Nhãn thanh trái bị xuống dòng → nới rail và rút nhãn “Nhắc hẹn”.
 
+## Sau review — lỗi được sửa trước khi merge
+
+- Sửa hồ sơ nhiều dịch vụ không còn xóa các dịch vụ còn lại.
+- Tạo hồ sơ khi đang chọn chi nhánh Thủ Đức lưu đúng chi nhánh đó.
+- Trên điện thoại, chọn vật tư mở sheet Xuất 1 / Nhập 1.
+- Thu tiền khi Khám tiếp ghi thêm phiếu thu.
+- Bộ lọc lịch hẹn dùng ngày địa phương, không dùng ngày UTC.
+
 ## Vòng 10 — Hồi quy sau khi sửa
 
 Chạy lại toàn bộ unit, secret scan và Playwright sau các bản vá vòng 8–9.
