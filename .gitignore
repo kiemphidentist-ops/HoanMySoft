@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+playwright-report/
+test-results/
+coverage/
+.firebase/
+firebase-debug.log
+dist/
+*.pem
+secrets/

@@ -1,0 +1,22 @@
+{
+  "name": "hoanmysoft",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hoàn Mỹ CRM — phần mềm quản lý phòng khám nha khoa (web, mobile-first, demo offline)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/unit/*.test.js tests/security/*.test.js",
+    "test:e2e": "playwright test",
+    "test:rounds": "node tests/run-rounds.js",
+    "screenshots": "node tests/capture-screenshots.js",
+    "scan:secrets": "node tests/secret-scan.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}
